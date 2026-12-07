@@ -2,7 +2,7 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skicár</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700&family=Caveat:wght@400;700&family=Pacifico&family=Merriweather:wght@400;700&family=Roboto+Mono:wght@400;700&family=Comic+Neue:wght@400;700&family=Bebas+Neue&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Allura&family=Sacramento&family=Alex+Brush&family=Satisfy&family=Homemade+Apple&family=Mr+Dafoe&family=Herr+Von+Muellerhoff&family=Kaushan+Script&family=Parisienne&family=Yellowtail&display=swap" rel="stylesheet">
@@ -70,12 +70,12 @@ button{cursor:pointer}
 </style>
   <main class="main" id="main">
     <div class="top">
-      <button class="icon" id="toGal" title="Moje obrázky a dokumenty">🗂 Moje veci</button>
+      <button class="icon" id="toGal" title="Moje obrázky a dokumenty">🗂<span class="lbl"> Moje veci</span></button>
       <button class="icon" id="topNew" title="Nová strana" aria-label="Nová strana">＋</button>
       <input class="title" id="title" aria-label="Názov strany" placeholder="Bez názvu">
       <span class="saved" id="saved"></span>
-      <button class="icon" id="sigBtn" title="Podpis">✍️ Podpis</button>
-      <button class="icon" id="printBtn" title="Tlač" aria-label="Tlač">🖨 Tlač</button>
+      <button class="icon" id="sigBtn" title="Podpis" aria-label="Podpis">✍️<span class="lbl"> Podpis</span></button>
+      <button class="icon" id="printBtn" title="Tlač" aria-label="Tlač">🖨<span class="lbl"> Tlač</span></button>
       <button class="icon" id="remBtn" title="Pripomienka" aria-label="Nastaviť pripomienku">🔔</button>
       <button class="icon danger" id="delPage" title="Zmazať stranu" aria-label="Zmazať stranu">🗑</button>
     </div>
@@ -118,6 +118,8 @@ button{cursor:pointer}
 .msl input.hue{appearance:none;height:10px;border-radius:6px;background:linear-gradient(90deg,red,#ff0,lime,cyan,blue,#f0f,red)}
 .mact2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 #mHex{width:92px;height:40px;background:#16171b;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:14px 'Roboto Mono',monospace}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}.cbtn{display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:10px;border:2px solid var(--line);background:#16171b;font-size:11.5px;font-weight:600;line-height:1.2;text-align:center;color:var(--ink)}.cbtn span{display:block;height:46px;border-radius:7px;background-size:160px;background-position:center}.cbtn.on{border-color:var(--accent)}.cbtn:hover{border-color:var(--accent)}
+#camoPick{margin-top:10px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:320px;overflow:auto}.fgrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:#16171b;font-size:11.5px;line-height:1.2;text-align:center}.fgrid button:hover{border-color:var(--accent,#ff6b4a)}.fgrid img{height:40px;max-width:80px;border-radius:3px;box-shadow:0 1px 4px #0008}
 .scats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .scat{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#16171b;font-size:13px;font-weight:600;color:var(--muted)}
@@ -231,9 +233,12 @@ button{cursor:pointer}
 .msliders input:disabled{opacity:.35}
 .mcolbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
 .mcur{width:30px;height:30px;border-radius:50%;border:2px solid #fff3;display:inline-block}
+.st.kao{grid-column:span 3;font-size:13px;white-space:nowrap}
+.emo.kao{grid-column:span 3;font-size:14px;white-space:nowrap;font-family:system-ui,sans-serif}
 .emogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;max-height:280px;overflow:auto;margin-top:8px}
 .emo{height:40px;border:0;border-radius:8px;background:#16171b;font-size:24px;line-height:1;padding:0}
 .emo:hover{background:#2a2b32;transform:scale(1.15)}
+.ulx{font-size:15px}
 .fxgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .fx{height:52px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:#1d1d1f;font-size:14px;font-weight:600;padding:0 4px}
 .fx:hover{border-color:var(--accent)}
@@ -331,9 +336,36 @@ button{cursor:pointer}
         <button class="ti" data-tool="charcoal" title="Uhlík – drsná tmavá čiara">🪨<small>Uhlík</small></button>
         <button class="ti" data-tool="chalk" title="Krieda">🧱<small>Krieda</small></button>
         <button class="ti" data-tool="neon" title="Neón – svietiaca čiara">💡<small>Neón</small></button>
+        <button class="ti" data-tool="camo" title="Maskáč a vzory – kreslí vybraným vzorom">🪖<small>Maskáč/vzor</small></button>
         <button class="ti" data-tool="rainbow" title="Dúhové pero">🌈<small>Dúha</small></button>
         <button class="ti" data-tool="dots" title="Bodky">⚬<small>Bodky</small></button>
         <button class="ti" data-tool="sparkle" title="Trblietky">✨<small>Trblietky</small></button>
+        <button class="ti" data-tool="crayon" title="Voskovka – zrnitá">🖍️<small>Pastelka</small></button>
+        <button class="ti" data-tool="oil" title="Hustá olejová farba">🛢️<small>Olej</small></button>
+        <button class="ti" data-tool="hatch" title="Šrafovanie">▤<small>Šrafy</small></button>
+        <button class="ti" data-tool="sketch" title="Náčrtová čiara">〰️<small>Náčrt</small></button>
+        <button class="ti" data-tool="dashed" title="Prerušovaná čiara">┅<small>Čiarky</small></button>
+        <button class="ti" data-tool="double" title="Dvojitá čiara">〓<small>Dvojitá</small></button>
+        <button class="ti" data-tool="outline" title="Čiara s obrysom">⭕<small>Obrys</small></button>
+        <button class="ti" data-tool="zigzag" title="Cikcak čiara">⚡<small>Cikcak</small></button>
+        <button class="ti" data-tool="wave" title="Vlnitá čiara">🌊<small>Vlnka</small></button>
+        <button class="ti" data-tool="ribbon" title="Stuha">🎗️<small>Stuha</small></button>
+        <button class="ti" data-tool="tape" title="Washi páska">🩹<small>Páska</small></button>
+        <button class="ti" data-tool="chain" title="Reťaz">⛓️<small>Reťaz</small></button>
+        <button class="ti" data-tool="pixel" title="Pixelový štetec">👾<small>Pixel</small></button>
+        <button class="ti" data-tool="hearts" title="Srdiečka">💕<small>Srdiečka</small></button>
+        <button class="ti" data-tool="stars" title="Hviezdičky">🌟<small>Hviezdy</small></button>
+        <button class="ti" data-tool="bubbles" title="Bubliny">🫧<small>Bubliny</small></button>
+        <button class="ti" data-tool="confetti" title="Farebné konfety">🎊<small>Konfety</small></button>
+        <button class="ti" data-tool="snow" title="Snehové vločky">🌨️<small>Sneh</small></button>
+        <button class="ti" data-tool="fire" title="Oheň">🔥<small>Oheň</small></button>
+        <button class="ti" data-tool="flowers" title="Kvietky">🌼<small>Kvietky</small></button>
+        <button class="ti" data-tool="leaves" title="Lístky">🍃<small>Lístky</small></button>
+        <button class="ti" data-tool="grass" title="Tráva">🌱<small>Tráva</small></button>
+        <button class="ti" data-tool="fur" title="Srsť / chlpy">🐾<small>Srsť</small></button>
+        <button class="ti" data-tool="lighten" title="Zosvetlí farby">🔆<small>Zosvetliť</small></button>
+        <button class="ti" data-tool="darken" title="Stmaví farby">🌑<small>Stmaviť</small></button>
+        <button class="ti" data-tool="blur" title="Rozostrí">🌫️<small>Rozostriť</small></button>
         <button class="ti" data-tool="eraser" title="Guma">🧽<small>Guma</small></button>
         <button class="ti" data-tool="fill" title="Vyplniť plochu farbou">🪣<small>Výplň</small></button>
         <button class="ti" data-tool="picker" title="Kvapkadlo – vezmi farbu z obrázka">💧<small>Kvapkadlo</small></button>
@@ -362,6 +394,41 @@ button{cursor:pointer}
         <button class="ti" data-tool="cloud2" title="Oblak">☁️<small>Oblak</small></button>
         <button class="ti" data-tool="think" title="Myšlienková bublina">💭<small>Myšlienka</small></button>
         <button class="ti" data-tool="check" title="Fajka">✔<small>Fajka</small></button>
+        <button class="ti" data-tool="rtri" title="Pravý troj.">◺<small>Pravý troj.</small></button>
+        <button class="ti" data-tool="trap" title="Lichobežník">⏢<small>Lichobežník</small></button>
+        <button class="ti" data-tool="xcross" title="Krížik">✖<small>Krížik</small></button>
+        <button class="ti" data-tool="semi" title="Polkruh">◗<small>Polkruh</small></button>
+        <button class="ti" data-tool="quarter" title="Štvrťkruh">◔<small>Štvrťkruh</small></button>
+        <button class="ti" data-tool="star4" title="Hviezda 4">✦<small>Hviezda 4</small></button>
+        <button class="ti" data-tool="star6" title="Hviezda 6">✶<small>Hviezda 6</small></button>
+        <button class="ti" data-tool="star8" title="Hviezda 8">✴️<small>Hviezda 8</small></button>
+        <button class="ti" data-tool="burst" title="Výbuch">💥<small>Výbuch</small></button>
+        <button class="ti" data-tool="sun" title="Slnko">☀️<small>Slnko</small></button>
+        <button class="ti" data-tool="flower" title="Kvet">🌸<small>Kvet</small></button>
+        <button class="ti" data-tool="leaf" title="List">🍃<small>List</small></button>
+        <button class="ti" data-tool="gear" title="Koleso">⚙️<small>Koleso</small></button>
+        <button class="ti" data-tool="barrow" title="Hrubá šípka">➡️<small>Hrubá šípka</small></button>
+        <button class="ti" data-tool="uarrow" title="Šípka hore">⬆️<small>Šípka hore</small></button>
+        <button class="ti" data-tool="chevron" title="Krokvica">❯<small>Krokvica</small></button>
+        <button class="ti" data-tool="capsule" title="Kapsula">💊<small>Kapsula</small></button>
+        <button class="ti" data-tool="cube" title="Kocka">🧊<small>Kocka</small></button>
+        <button class="ti" data-tool="cyl" title="Valec">🛢️<small>Valec</small></button>
+        <button class="ti" data-tool="frame" title="Rámik">🖼️<small>Rámik</small></button>
+        <button class="ti" data-tool="shield" title="Štít">🛡️<small>Štít</small></button>
+        <button class="ti" data-tool="crown" title="Koruna">👑<small>Koruna</small></button>
+        <button class="ti" data-tool="house" title="Domček">🏠<small>Domček</small></button>
+        <button class="ti" data-tool="tree" title="Jedlička">🌲<small>Jedlička</small></button>
+        <button class="ti" data-tool="note" title="Nota">🎵<small>Nota</small></button>
+        <button class="ti" data-tool="smile" title="Smajlík">🙂<small>Smajlík</small></button>
+        <button class="ti" data-tool="eye" title="Oko">👁️<small>Oko</small></button>
+        <button class="ti" data-tool="fish" title="Rybka">🐟<small>Rybka</small></button>
+        <button class="ti" data-tool="banner" title="Stuha">🎗️<small>Stuha</small></button>
+        <button class="ti" data-tool="tag" title="Visačka">🏷️<small>Visačka</small></button>
+        <button class="ti" data-tool="badge" title="Odznak">🏅<small>Odznak</small></button>
+        <button class="ti" data-tool="egg" title="Vajce">🥚<small>Vajce</small></button>
+        <button class="ti" data-tool="puzzle" title="Puzzle">🧩<small>Puzzle</small></button>
+        <button class="ti" data-tool="cross" title="Kríž">➕<small>Kríž</small></button>
+        <button class="ti" data-tool="lightbulb" title="Žiarovka">💡<small>Žiarovka</small></button>
         <button class="ti" id="flagBtn" title="Vlajky krajín">🚩<small>Vlajky ▾</small></button>
       </div>
       <div class="tgroup" aria-label="Veci">
@@ -377,7 +444,10 @@ button{cursor:pointer}
       <label class="size">Hrúbka <input type="range" id="size" min="1" max="60" value="5"><b id="sizeV">5</b></label>
       <label class="size">Krytie <input type="range" id="opacity" min="5" max="100" value="100"><b id="opV">100%</b></label>
       <select id="fillMode" class="sel" title="Ako kresliť tvary" aria-label="Výplň tvarov">
-        <option value="stroke">Tvar: obrys</option><option value="fill">Tvar: plný</option><option value="both">Tvar: plný + obrys</option><option value="grad">Tvar: 3D tieňovaný</option>
+        <option value="stroke">Tvar: obrys</option><option value="fill">Tvar: plný</option><option value="both">Tvar: plný + obrys</option><option value="grad">Tvar: 3D tieňovaný</option><option value="camo">Tvar: maskáč / vzor</option>
+      </select>
+      <select id="camoKind" class="sel hidden" title="Druh maskáča" aria-label="Druh maskáča">
+        <option value="les">Maskáč: lesný (Woodland)</option><option value="vz95">Maskáč: armádny SK/CZ (vz. 95)</option><option value="fleck">Maskáč: Flecktarn (bodkovaný)</option><option value="tiger">Maskáč: tigrí (pruhy)</option><option value="multi">Maskáč: MultiCam</option><option value="choco">Maskáč: púštny čokoládový</option><option value="splinter">Maskáč: lámaný (Splinter)</option><option value="berezka">Maskáč: lístkový (Berezka)</option><option value="pust">Maskáč: púštny</option><option value="zima">Maskáč: zimný</option><option value="mesto">Maskáč: mestský</option><option value="digi">Maskáč: digitálny</option><option value="dzungla">Maskáč: džungľa</option><option value="more">Maskáč: námorný</option><option value="dpm">Maskáč: britský DPM</option><option value="ddpm">Maskáč: britský púštny DPM</option><option value="flora">Maskáč: ruský Flora (pruhy)</option><option value="cifra">Maskáč: ruský digitálny (Cifra)</option><option value="marpatd">Maskáč: púštny digitálny (MARPAT)</option><option value="arctic">Maskáč: arktický digitálny</option><option value="m90">Maskáč: švédsky M90 (hranatý)</option><option value="taz">Maskáč: švajčiarsky (bodky)</option><option value="tropen">Maskáč: púštny Flecktarn</option><option value="tigerd">Maskáč: púštny tigrí</option><option value="erbsen">Maskáč: hráškový (Erbsentarn)</option><option value="kryptek">Maskáč: šupinový (Kryptek)</option><option value="hunt">Maskáč: lovecký (vetvičky)</option><option value="autumn">Maskáč: jesenný</option><option value="snowfor">Maskáč: zasnežený les</option><option value="urbdig">Maskáč: mestský digitálny</option><option value="night">Maskáč: nočný</option><option value="rocks">Maskáč: skalný</option><option value="ocean">Maskáč: oceánsky digitálny</option><option value="olivemono">Maskáč: olivový jednofarebný</option><option value="neoncamo" data-vz="1">Vzor: neónový maskáč</option><option value="raincamo" data-vz="1">Vzor: dúhový maskáč</option><option value="galaxy" data-vz="1">Vzor: galaxia</option><option value="tiedye" data-vz="1">Vzor: batika</option><option value="holo" data-vz="1">Vzor: hologram</option><option value="lava" data-vz="1">Vzor: láva</option><option value="marble" data-vz="1">Vzor: mramor</option><option value="candy" data-vz="1">Vzor: cukríky</option><option value="leopard" data-vz="1">Vzor: leopard</option><option value="zebra" data-vz="1">Vzor: zebra</option><option value="tigerskin" data-vz="1">Vzor: tiger</option><option value="giraffe" data-vz="1">Vzor: žirafa</option><option value="cow" data-vz="1">Vzor: kravička</option><option value="dalmat" data-vz="1">Vzor: dalmatín</option><option value="dots" data-vz="1">Vzor: farebné bodky</option><option value="stripes" data-vz="1">Vzor: pásiky</option><option value="checker" data-vz="1">Vzor: šachovnica</option><option value="plaid" data-vz="1">Vzor: káro</option><option value="hearts" data-vz="1">Vzor: srdiečka</option><option value="starsp" data-vz="1">Vzor: hviezdičky</option><option value="glitch" data-vz="1">Vzor: glitch</option><option value="pixelrain" data-vz="1">Vzor: dúhové pixely</option><option value="rainbow" data-vz="1">Vzor: dúha</option><option value="sunset" data-vz="1">Vzor: západ slnka</option><option value="ocean2" data-vz="1">Vzor: more vlny</option><option value="confetti" data-vz="1">Vzor: konfety</option>
       </select>
       <label class="chk" title="Pridá tieň pod ťahy a tvary"><input type="checkbox" id="shadowOn"> Tieň</label>
       <label class="chk" title="Kreslí zrkadlovo na oboch stranách"><input type="checkbox" id="mirrorOn"> Zrkadlo</label>
@@ -412,6 +482,7 @@ button{cursor:pointer}
     <div class="palette hidden" id="palette">
       <div class="ptabs" id="ptabs"></div>
       <div id="pgrid"></div>
+      <div id="camoPick" class="hidden"></div>
       <div class="mixer">
         <div class="mprev" id="mprev"></div>
         <div class="msl">
@@ -552,7 +623,8 @@ button{cursor:pointer}
         </div>
         <button class="icon" data-cmd="bold" title="Tučné" aria-label="Tučné"><b>B</b></button>
         <button class="icon" data-cmd="italic" title="Kurzíva" aria-label="Kurzíva"><i>I</i></button>
-        <button class="icon" data-cmd="underline" title="Podčiarknuté" aria-label="Podčiarknuté"><u>U</u></button>
+        <span class="docpal" style="display:inline-flex;gap:2px"><button class="icon" data-cmd="underline" title="Podčiarknuté" aria-label="Podčiarknuté"><u>U</u></button><button class="icon" id="ulBtn" title="Druhy podčiarknutia" aria-label="Druhy podčiarknutia" style="padding:0 8px">▾</button>
+          <div class="dpop hidden" id="ulPop" style="width:min(460px,86vw)"><div class="plabel" style="margin-top:0">Podčiarknutie – označ text a vyber</div><div class="fxgrid" id="ulGrid"></div></div></span>
         <button class="icon" data-cmd="strikeThrough" title="Prečiarknuté" aria-label="Prečiarknuté"><s>S</s></button>
         <span class="sep"></span>
         <select id="listType" class="sel" aria-label="Zoznam" title="Zoznamy – odrážky, číslovanie, rímske čísla, úlohy" style="width:150px"><option value="">☰ Zoznam ▾</option><optgroup label="Odrážky"><option value="ul|disc">• Bodka</option><option value="ul|circle">◦ Krúžok</option><option value="ul|square">▪ Štvorček</option><option value="ul|lst-dash">– Pomlčka</option><option value="ul|lst-arrow">➤ Šípka</option><option value="ul|lst-tri">▸ Trojuholník</option><option value="ul|lst-check">✓ Fajka</option><option value="ul|lst-star">★ Hviezdička</option><option value="ul|lst-heart">♥ Srdiečko</option><option value="ul|lst-diamond">◆ Kosoštvorec</option><option value="ul|lst-finger">👉 Ukazovák</option><option value="ul|lst-flower">✿ Kvietok</option><option value="ul|lst-none">Bez značky</option></optgroup><optgroup label="Číslovanie"><option value="ol|decimal">1. 2. 3.</option><option value="ol|decimal-leading-zero">01. 02. 03.</option><option value="ol|lst-paren">1) 2) 3)</option><option value="ol|lst-bracket">(1) (2) (3)</option><option value="ol|upper-roman">I. II. III. (rímske)</option><option value="ol|lower-roman">i. ii. iii. (malé rímske)</option><option value="ol|upper-alpha">A. B. C.</option><option value="ol|lower-alpha">a. b. c.</option><option value="ol|lst-alpha-paren">a) b) c)</option><option value="ol|lower-greek">α. β. γ. (grécke)</option><option value="ol|lst-circled">① ② ③ (v krúžku)</option></optgroup><optgroup label="Úlohy"><option value="ul|check">☑ Zoznam úloh (odškrtávanie)</option></optgroup><option value="none">✕ Zrušiť zoznam</option></select>
@@ -758,6 +830,51 @@ button{cursor:pointer}
   .work{padding:0 10px 12px}
   .sheet{max-height:none}
   .saved{display:none}
+  /* mobil: tlačidlá hore len ikonky, nástroje v posuvných riadkoch */
+  .top{gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+  .top .icon{padding:0 10px;min-width:40px}
+  .top .lbl{display:none}
+  .tabs{padding:8px 10px 0;overflow-x:auto;scrollbar-width:none}
+  .tab{padding:0 12px;flex:0 0 auto}
+  #paneDraw .tools{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px 4px}
+  #paneDraw .tgroup{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:3px}
+  #paneDraw .tgroup::-webkit-scrollbar,.tools2::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+  #paneDraw .ti{width:54px;height:48px;flex:0 0 auto;font-size:19px}
+  #paneDraw .ti small{font-size:9.5px}
+  #paneDraw .tools.tools2{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 10px 8px;align-items:center}
+  #paneDraw .tools2>*{flex:0 0 auto}
+  .work{padding:0 8px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+/* mobil na šírku: plátno nesmie byť malé */
+@media (max-height:520px) and (orientation:landscape){
+  .sheet{max-height:none}.saved{display:none}
+  /* mobil: tlačidlá hore len ikonky, nástroje v posuvných riadkoch */
+  .top{gap:6px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+  .top .icon{padding:0 10px;min-width:40px}
+  .top .lbl{display:none}
+  .tabs{padding:8px 10px 0;overflow-x:auto;scrollbar-width:none}
+  .tab{padding:0 12px;flex:0 0 auto}
+  #paneDraw .tools{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px 4px}
+  #paneDraw .tgroup{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:3px}
+  #paneDraw .tgroup::-webkit-scrollbar,.tools2::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+  #paneDraw .ti{width:54px;height:48px;flex:0 0 auto;font-size:19px}
+  #paneDraw .ti small{font-size:9.5px}
+  #paneDraw .tools.tools2{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 10px 8px;align-items:center}
+  #paneDraw .tools2>*{flex:0 0 auto}
+}
+/* dotyk: bez dvojklik-zoomu na tlačidlách */
+button,select,.ti,.tab{touch-action:manipulation}
+/* celá obrazovka sa posúva naraz (nie po kúskoch) */
+body{overflow:auto;overflow-x:hidden}
+.app{height:auto;min-height:100vh;min-height:100dvh}
+.main{min-height:100vh;min-height:100dvh}
+.work,.docwrap,.gal,.mmain{overflow:visible;flex:none;min-height:auto}
+.mwrap{flex:none;min-height:auto}
+.top{position:sticky;top:0;z-index:20;background:var(--bg)}
+.mside{position:sticky;top:76px;max-height:calc(100dvh - 92px);align-self:start}
+@media (max-width:900px){
+  .mside{position:static;max-height:none;order:2}
+  .mmain{order:1}
 }
 </style>
 
@@ -992,7 +1109,7 @@ function clean(html) {
       if (c.nodeType === 1) {
         if (!ALLOWED.has(c.tagName)) { c.replaceWith(...c.childNodes); return walk(n); }
         if (c.tagName === "IMG") { const src = c.getAttribute("src") || ""; [...c.attributes].forEach(a => { if (!["src", "alt", "class", "style"].includes(a.name)) c.removeAttribute(a.name); }); if (!/^data:image\/(png|jpeg|webp);base64,/.test(src)) { c.remove(); return; } walk(c); return; }
-        [...c.attributes].forEach(a => { if (!["style","class","color","data-fx"].includes(a.name) || /url\(|expression/i.test(a.value)) c.removeAttribute(a.name); });
+        [...c.attributes].forEach(a => { if (!["style","class","color","data-fx","data-ul"].includes(a.name) || /url\(|expression/i.test(a.value)) c.removeAttribute(a.name); });
         walk(c);
       } else if (c.nodeType !== 3) c.remove();
     });
@@ -1121,6 +1238,44 @@ function applyFx(fx) {
   const nr = document.createRange(); nr.setStart(zw, 1); nr.collapse(true); sel.removeAllRanges(); sel.addRange(nr);
   doc.dispatchEvent(new Event("input")); $("#fxPop").classList.add("hidden");
 }
+// ===== druhy podčiarknutia =====
+const UL = [
+  ["solid", "Plné", "text-decoration:underline solid;text-decoration-thickness:1.5px;text-underline-offset:3px"],
+  ["double", "Dvojité", "text-decoration:underline double;text-decoration-thickness:1.5px;text-underline-offset:3px"],
+  ["dotted", "Bodky", "text-decoration:underline dotted;text-decoration-thickness:2.5px;text-underline-offset:4px"],
+  ["dotbig", "Veľké bodky", "text-decoration:underline dotted;text-decoration-thickness:4px;text-underline-offset:5px"],
+  ["dashed", "Čiarky", "text-decoration:underline dashed;text-decoration-thickness:2px;text-underline-offset:4px"],
+  ["wavy", "Vlnovka", "text-decoration:underline wavy;text-decoration-thickness:1.5px;text-underline-offset:4px"],
+  ["thick", "Hrubé", "text-decoration:underline solid;text-decoration-thickness:4px;text-underline-offset:4px"],
+  ["thin", "Tenké", "text-decoration:underline solid;text-decoration-thickness:1px;text-underline-offset:2px"],
+  ["red", "Červená vlnovka", "text-decoration:underline wavy #e03131;text-decoration-thickness:1.5px;text-underline-offset:4px"],
+  ["blue", "Modré dvojité", "text-decoration:underline double #1c7ed6;text-decoration-thickness:2px;text-underline-offset:3px"],
+  ["green", "Zelené bodky", "text-decoration:underline dotted #2f9e44;text-decoration-thickness:3px;text-underline-offset:4px"],
+  ["orange", "Oranžové čiarky", "text-decoration:underline dashed #f76707;text-decoration-thickness:2.5px;text-underline-offset:4px"],
+  ["marker", "Zvýrazňovač", "text-decoration:underline solid rgba(255,212,59,.75);text-decoration-thickness:.45em;text-underline-offset:-.25em;text-decoration-skip-ink:none"],
+  ["pinkm", "Ružový fix", "text-decoration:underline solid rgba(247,131,172,.6);text-decoration-thickness:.4em;text-underline-offset:-.2em;text-decoration-skip-ink:none"],
+  ["over", "Nad textom", "text-decoration:overline solid;text-decoration-thickness:2px"],
+  ["both", "Nad aj pod", "text-decoration:underline overline solid;text-decoration-thickness:2px;text-underline-offset:3px"],
+  ["strikew", "Prečiarknuté vlnovkou", "text-decoration:line-through wavy #e03131;text-decoration-thickness:1.5px"],
+  ["strike2", "Prečiarknuté dvakrát", "text-decoration:line-through double;text-decoration-thickness:1.5px"],
+  ["none", "Bez čiary", ""]
+];
+$("#ulGrid").innerHTML = UL.map(([k2, n, css]) => `<button class="fx ulx" data-ul="${k2}"><span style="${css}">${n}</span></button>`).join("");
+function applyUl(k2) {
+  doc.focus(); const sel = getSelection(); if (docRange) { sel.removeAllRanges(); sel.addRange(docRange); }
+  if (!sel.rangeCount || sel.isCollapsed) { flash("Najprv označ text, ktorý chceš podčiarknuť."); return; }
+  const r = sel.getRangeAt(0), frag = r.extractContents();
+  frag.querySelectorAll && frag.querySelectorAll("span[data-ul]").forEach(sp => sp.replaceWith(...sp.childNodes));
+  frag.querySelectorAll && frag.querySelectorAll("u").forEach(u => u.replaceWith(...u.childNodes));
+  let node = frag; const css = (UL.find(x => x[0] === k2) || [])[2];
+  if (k2 !== "none" && css) { const sp = document.createElement("span"); sp.dataset.ul = k2; sp.setAttribute("style", css); sp.append(frag); node = sp; }
+  const zw = document.createTextNode("\u200B"), out = document.createDocumentFragment(); out.append(node, zw); r.insertNode(out);
+  const nr = document.createRange(); nr.setStart(zw, 1); nr.collapse(true); sel.removeAllRanges(); sel.addRange(nr);
+  doc.dispatchEvent(new Event("input")); $("#ulPop").classList.add("hidden");
+}
+$("#ulBtn").addEventListener("mousedown", e => { e.preventDefault(); saveDocRange(); });
+$("#ulBtn").addEventListener("click", () => { const open = $("#ulPop").classList.contains("hidden"); document.querySelectorAll(".dpop").forEach(p => p.classList.add("hidden")); if (open) $("#ulPop").classList.remove("hidden"); });
+$("#ulPop").addEventListener("mousedown", e => { e.preventDefault(); const b = e.target.closest("[data-ul]"); if (b) applyUl(b.dataset.ul); });
 $("#fxBtn").addEventListener("mousedown", e => { e.preventDefault(); saveDocRange(); });
 $("#fxBtn").addEventListener("click", () => { const open = $("#fxPop").classList.contains("hidden"); document.querySelectorAll(".dpop").forEach(p => p.classList.add("hidden")); if (open) $("#fxPop").classList.remove("hidden"); });
 $("#fxPop").addEventListener("mousedown", e => { e.preventDefault(); const b = e.target.closest(".fx"); if (b) applyFx(b.dataset.fx); });
@@ -1273,6 +1428,26 @@ const gen = (hues, sats, lights) => lights.flatMap(l => hues.flatMap(h => sats.m
 const PAL = {
   "Odtiene": { cols: 24, list: gen(HUES, [85], [97, 92, 86, 80, 74, 68, 62, 56, 50, 44, 38, 32, 26, 20, 14]) },
   "Základné": { cols: 12, list: COLORS },
+  "Vojenské": { cols: 12, list: ["#4b5320","#556b2f","#5b5f3b","#6b7340","#3d4a2a","#2f3a1f","#4a5d23","#78866b","#8a9a5b","#9ca777","#b5b682","#c3b091",
+    "#6b4423","#7b5b3a","#8b6c42","#a67b5b","#c19a6b","#d2b48c","#e1c699","#e8d5a3","#5d5348","#4f4a3e","#81613c","#967117",
+    "#1e1e1e","#2b2b2b","#3b3b3b","#5a5a5a","#6e7072","#8c8c8c","#4d5d53","#5e6b5d","#6a7b5c","#3e4f3e","#565e48","#7d8471",
+    "#1f2a44","#2c3e50","#34495e","#3b4a5a","#5d6d7e","#7f8c8d","#f4f4f4","#dcdcdc","#c8ccd0","#a3a9ad","#8a9099","#50565e",
+    "#3c4520","#4f5a3a","#47402e","#3e4a36","#555548","#6a5f31","#4b5320","#5a5f3d","#62673c","#6f7550","#7a7f53","#86895f",
+    "#585b44","#5f6346","#6c6f4f","#7b7f5b","#4c4f37","#3f4230","#33362a","#2a2d23","#5d5d3d","#6b6b47","#4a4f2a","#55613a",
+    "#c7b26c","#c2b078","#a48f7a","#b39c73","#9e8a5e","#8f7a52","#d6c49a","#cdb891","#bfae86","#a8976f","#e5d6b0","#f0e4c4",
+    "#7b3f2a","#6b3a26","#5c3a21","#4b3a2b","#81613c","#73553a","#6e5539","#8a6f4e","#9b7d57","#a88a63","#5a4632","#3f3125",
+    "#000080","#0b1f3a","#14284b","#1b3358","#26466d","#5d8aa8","#4a6b8a","#6e8ca8","#8aa1b4","#9ea6ad","#5b5e5f","#727779",
+    "#2e3a3f","#3a4a50","#4d5d63","#606f74","#a4a8a5","#b8bcb8","#c9ccc6","#d8dbd5","#e6e8e3","#1c1f1d","#2b302c","#3e443f",
+    "#2f3d2a","#3b4d33","#4a5f3e","#58704a","#6a8456","#7d9665","#90a876","#a3b988","#b7ca9c","#c9d9b0","#7c8b6f","#94a284"] },
+  "Herné 🎮": { cols: 12, list: [
+    "#b0b0b0","#5bd14a","#3fa9f5","#b45cf0","#f39a2c","#ffd23f","#ff4f8b","#4ee6e6","#c8c8c8","#319a2a","#1d6fd1","#7c2fc4",
+    "#ff2d95","#ff6ec7","#ff9f45","#ffd166","#3ae8ff","#00b8d4","#8a2be2","#5a2ca0","#ff3c3c","#1b1036","#2b1055","#ff7b00",
+    "#00ff41","#39ff14","#ccff00","#fff01f","#ff073a","#ff00ff","#bc13fe","#04d9ff","#00fff0","#0aff99","#ff5e00","#fe019a",
+    "#fcee0a","#00f0ff","#ff003c","#711c91","#ea00d9","#0abdc6","#133e7c","#091833","#d1f7ff","#ff2a6d","#05d9e8","#005678",
+    "#2f8f2f","#5d9e3a","#79c05a","#8b5a2b","#a0703c","#6b6b6b","#9e9e9e","#4a90d9","#e6c229","#d93a3a","#3a2a1a","#e8e8e8",
+    "#ff004d","#ffa300","#ffec27","#00e436","#29adff","#83769c","#ff77a8","#ffccaa","#1d2b53","#7e2553","#008751","#ab5236",
+    "#7f00ff","#e100ff","#00c3ff","#ffff1c","#12c2e9","#c471ed","#f64f59","#f7b733","#fc4a1a","#4776e6","#8e54e9","#00f260",
+    "#0b0c10","#1f2833","#c5c6c7","#66fcf1","#45a29e","#1a1a2e","#16213e","#0f3460","#e94560","#533483","#f8e71c","#50e3c2"] },
   "Pastelové": { cols: 24, list: gen(HUES, [80], [92]).concat(gen(HUES, [70], [86]), gen(HUES, [60], [80])) },
   "Neónové": { cols: 24, list: gen(HUES, [100], [50]).concat(gen(HUES, [100], [60]), gen(HUES, [100], [70])) },
   "Tlmené": { cols: 24, list: gen(HUES, [30], [80, 65, 50, 35]) },
@@ -1291,14 +1466,24 @@ const PAL = {
 let palTab = "Odtiene", myColors = [];
 try { myColors = JSON.parse(localStorage.getItem(KEY + "-my")) || []; } catch {}
 function renderColors() {
-  $("#colorDot").style.background = color;
+  $("#colorDot").style.background = color; if (camoActive) { const t = camoTile($("#camoKind").value); if (!t._thumb) t._thumb = t.toDataURL("image/png"); $("#colorDot").style.background = `url(${t._thumb}) center/60px`; }
   $("#recent").innerHTML = recent.map(c => swatch(c, c === color)).join("");
   PAL["Moje"].list = myColors;
   $("#ptabs").innerHTML = Object.keys(PAL).map(t => `<button class="scat${t === palTab ? " on" : ""}" data-t="${t}">${t}${t === "Moje" ? ` (${myColors.length})` : ""}</button>`).join("");
-  const P = PAL[palTab];
+  const P = PAL[palTab] || { cols: 12, list: [] }; const isVz = palTab === "Herné 🎮";
   $("#pgrid").className = "pgrid " + (P.cols === 24 ? "g24" : "g12");
   $("#pgrid").innerHTML = P.list.length ? P.list.map(c => swatch(c, c.toLowerCase() === color.toLowerCase())).join("") : `<div class="plabel" style="grid-column:1/-1">Zatiaľ žiadne. Namiešaj farbu nižšie a daj „＋ Moje“.</div>`;
+  const cb = $("#camoPick");
+  if (palTab === "Vojenské" || isVz) {
+    cb.classList.remove("hidden");
+    cb.innerHTML = `<div class="plabel">${isVz ? "🎮 Herné viacfarebné vzory" : "🪖 Maskáče"} – klikni a kresli, vyplň tvar alebo s 🪣 Vyplň vyplň plochu</div><div class="cgrid">${[...$("#camoKind").options].filter(o => !!o.dataset.vz === isVz).map(o => { const t = camoTile(o.value); if (!t._thumb) t._thumb = t.toDataURL("image/png"); return `<button class="cbtn${o.value === $("#camoKind").value && (tool === "camo" || $("#fillMode").value === "camo") ? " on" : ""}" data-camo="${o.value}" title="${o.text}"><span style="background-image:url(${t._thumb})"></span>${o.text.replace(/^(Maskáč|Vzor): /, "")}</button>`; }).join("")}</div>`;
+  } else cb.classList.add("hidden");
 }
+$("#camoPick").addEventListener("click", e => {
+  const b = e.target.closest("[data-camo]"); if (!b) return; $("#camoKind").value = b.dataset.camo; camoActive = true;
+  if (tool === "fill") {} else if (SHAPES.includes(tool) && !["sticker", "text", "image3d", "line", "arrow"].includes(tool)) $("#fillMode").value = "camo"; else setTool("camo");
+  syncCamoSel(); renderColors(); flash("„" + b.textContent.trim() + "“ – " + (tool === "fill" ? "klikni do plochy a vyplní sa." : tool === "camo" ? "kresli po obrázku. S 🪣 Vyplň ním vyplníš plochu." : "nakresli tvar a vyplní sa týmto vzorom."));
+});
 $("#ptabs").addEventListener("click", e => { const b = e.target.closest(".scat"); if (b) { palTab = b.dataset.t; renderColors(); } });
 function mixHex() { return hsl2hex(+$("#mH").value, +$("#mS").value, +$("#mL").value); }
 function syncMixer(hex) { const [h, s2, l] = hex2hsl(hex); $("#mH").value = h; $("#mS").value = s2; $("#mL").value = l; $("#mHex").value = hex; $("#mprev").style.background = hex; }
@@ -1306,8 +1491,9 @@ function syncMixer(hex) { const [h, s2, l] = hex2hsl(hex); $("#mH").value = h; $
 $("#mHex").addEventListener("input", e => { const v = e.target.value.trim(); if (/^#[0-9a-f]{6}$/i.test(v)) { const [h, s2, l] = hex2hsl(v); $("#mH").value = h; $("#mS").value = s2; $("#mL").value = l; $("#mprev").style.background = v; } });
 $("#mUse").onclick = () => { const v = $("#mHex").value.trim(); if (/^#[0-9a-f]{6}$/i.test(v)) setColor(v.toLowerCase()); };
 $("#mSave").onclick = () => { const v = $("#mHex").value.trim().toLowerCase(); if (!/^#[0-9a-f]{6}$/.test(v)) return; myColors = [v, ...myColors.filter(c => c !== v)].slice(0, 48); try { localStorage.setItem(KEY + "-my", JSON.stringify(myColors)); } catch {} setColor(v); palTab = "Moje"; renderColors(); };
+var camoActive = false;
 function setColor(c) {
-  color = c; syncMixer(c); recent = [c, ...recent.filter(x => x !== c)].slice(0, 8);
+  camoActive = false; color = c; syncMixer(c); recent = [c, ...recent.filter(x => x !== c)].slice(0, 8);
   try { localStorage.setItem(KEY + "-recent", JSON.stringify(recent)); } catch {}
   if (["eraser", "smudge", "picker"].includes(tool)) setTool("pen");
   renderColors();
@@ -1320,7 +1506,194 @@ $("#custom").addEventListener("change", e => setColor(e.target.value));
 syncMixer(color);
 $("#size").addEventListener("input", e => $("#sizeV").textContent = e.target.value);
 $("#opacity").addEventListener("input", e => $("#opV").textContent = e.target.value + "%");
-function setTool(t) { if (typeof ghostClear === "function") ghostClear(); tool = t; document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("on", b.dataset.tool === t)); cv.classList.toggle("pick", t === "picker"); }
+// ===== maskáč (vzor) =====
+const CAMO = {
+  les: { base: "#8a8c58", layers: ["#6b4a2b", "#3e4a2a", "#1e1e1e"], n: 18 },
+  pust: { base: "#e1c699", layers: ["#c19a6b", "#a67b5b", "#8b6c42"], n: 16 },
+  zima: { base: "#f4f4f4", layers: ["#c8ccd0", "#8a9099", "#50565e"], n: 16 },
+  mesto: { base: "#8c8c8c", layers: ["#c0c0c0", "#5a5a5a", "#2b2b2b"], n: 18 },
+  digi: { base: "#78866b", layers: ["#4d5d53", "#9ca777", "#3b3b2b"], digital: true },
+  dzungla: { base: "#556b2f", layers: ["#2f3a1f", "#8a9a5b", "#6b4423", "#1e1e1e"], n: 20 },
+  more: { base: "#3b4a5a", layers: ["#1f2a44", "#5d6d7e", "#2c3e50"], n: 18 },
+  neoncamo: { px: "levels", base: "#120a26", layers: ["#120a26", "#ff2d95", "#04d9ff", "#39ff14", "#fff01f"], glow: true },
+  raincamo: { px: "levels", base: "#ff3b3b", layers: ["#ff3b3b", "#ff9f1c", "#ffe14d", "#3ddc84", "#2ea8ff", "#8a4dff"] },
+  galaxy: { px: "galaxy", base: "#05030f", layers: [] },
+  tiedye: { px: "tiedye", base: "#fff", layers: [] },
+  holo: { px: "holo", base: "#fff", layers: [] },
+  lava: { px: "lava", base: "#1a0d08", layers: [] },
+  marble: { px: "marble", base: "#f6f4f0", layers: [] },
+  candy: { base: "#ffffff", style: "stripes", layers: ["#ff6fa8", "#ffffff", "#7fd6ff", "#ffffff", "#ffe066", "#ffffff"] },
+  leopard: { px: "leopard", base: "#d9a24e", layers: [] },
+  zebra: { px: "zebra", base: "#fff", layers: [] },
+  tigerskin: { px: "tiger", base: "#e8862a", layers: [] },
+  giraffe: { px: "giraffe", base: "#f1e2bf", layers: [] },
+  cow: { px: "cow", base: "#fff", layers: [] },
+  dalmat: { base: "#ffffff", style: "fleck", layers: ["#141414"] },
+  dots: { base: "#ffffff", style: "dots", layers: ["#ff4f8b", "#ffd23f", "#3fa9f5", "#5bd14a", "#b45cf0", "#ff9f45"] },
+  stripes: { base: "#ffffff", style: "stripes", layers: ["#ff4f4f", "#ffa62b", "#ffe14d", "#4cd964", "#3fa9f5", "#9b59ff"] },
+  checker: { base: "#ffffff", style: "checker", layers: ["#ff2d95", "#04d9ff"] },
+  plaid: { base: "#b71c1c", style: "plaid", layers: ["#1b1b1b", "#2e7d32", "#ffd54f"] },
+  hearts: { base: "#ffe3ef", style: "icons", icon: "heart", layers: ["#ff3c6f", "#ff8fb1", "#c2185b", "#ff6fa8"] },
+  starsp: { base: "#14123a", style: "icons", icon: "star", layers: ["#ffe14d", "#ffffff", "#04d9ff", "#ff9f1c"] },
+  glitch: { base: "#0b0c10", style: "glitch", layers: ["#ff00ff", "#00fff0", "#fff01f", "#39ff14", "#ffffff"] },
+  pixelrain: { base: "#ffffff", layers: ["#ff4f4f", "#ffa62b", "#ffe14d", "#4cd964", "#3fa9f5", "#9b59ff"], digital: true },
+  rainbow: { base: "#ff0000", style: "grad", layers: ["#ff0000", "#ff9900", "#ffee00", "#33cc33", "#0099ff", "#6633ff", "#cc33cc", "#ff0000"] },
+  sunset: { base: "#ff7e5f", style: "grad", vert: true, layers: ["#2b1055", "#7597de", "#ff7e5f", "#feb47b", "#ffd166", "#feb47b", "#ff7e5f", "#7597de", "#2b1055"] },
+  ocean2: { base: "#0a4f8a", style: "waves", layers: ["#0a3d6b", "#1d7fc4", "#4fc3f7", "#b3e5fc"] },
+  confetti: { base: "#ffffff", style: "confetti", layers: ["#ff4f8b", "#ffd23f", "#3fa9f5", "#5bd14a", "#b45cf0", "#ff9f45"] },
+  dpm: { base: "#a29b6a", layers: ["#5a6b3a", "#6b4a2b", "#1e1e1a"], n: 22, el: .4 },
+  ddpm: { base: "#d8c49a", layers: ["#a98a5c", "#8a6a44"], n: 18, el: .45 },
+  flora: { base: "#8a8c5a", layers: ["#4c5e30", "#9c8a5c", "#3f3a2a"], n: 18, el: .28, rot: Math.PI / 2 },
+  cifra: { base: "#7d8460", layers: ["#4a5a36", "#5c4a33", "#2b2b22"], digital: true },
+  marpatd: { base: "#d2bd8e", layers: ["#b39a6a", "#8a7350", "#5f4e38"], digital: true },
+  arctic: { base: "#f2f3f2", layers: ["#c9cdd0", "#9ea4a9", "#5f666c"], digital: true },
+  m90: { base: "#8a9a6a", style: "splinter", layers: ["#3e5232", "#1e2a1c", "#b5bf8c"] },
+  taz: { base: "#8f8c62", style: "fleck", layers: ["#7a4a2a", "#4a5a2c", "#2a2a22", "#a89f76"] },
+  tropen: { base: "#d7c69c", style: "fleck", layers: ["#a99467", "#7a6e4a", "#5c6b3c"] },
+  tigerd: { base: "#cdb98c", style: "tiger", layers: ["#8a6f4a", "#4a3c2a"] },
+  erbsen: { base: "#6e6a3e", style: "fleck", layers: ["#3f4a26", "#8a7a4a", "#4a3a26", "#a39a62"] },
+  kryptek: { base: "#7b7d5c", style: "hex", layers: ["#4c5236", "#9a9672", "#2e3122"] },
+  hunt: { base: "#8a7a5c", style: "twig", layers: ["#5c4a36", "#3a2e22", "#6b7a4a", "#b8a682"] },
+  autumn: { base: "#b5854a", layers: ["#7a4a22", "#c9a24a", "#5c5a2a", "#3a2a1a"], n: 18 },
+  snowfor: { base: "#eef0ec", layers: ["#5c6b4a", "#2f3a28", "#a8b09a"], n: 16 },
+  urbdig: { base: "#9a9c9e", layers: ["#c6c8ca", "#5f6264", "#2e3032"], digital: true },
+  night: { base: "#2a3330", layers: ["#1a201e", "#3e4a44", "#0f1312"], n: 18 },
+  rocks: { base: "#9a9282", layers: ["#7a7264", "#bdb5a4", "#5a544a"], n: 22, el: .7 },
+  ocean: { base: "#3a5a7a", layers: ["#1f3a5a", "#6a8aa8", "#16283c"], digital: true },
+  olivemono: { base: "#6b7140", layers: ["#555a32", "#7c8250"], n: 18 },
+  vz95: { base: "#8d8d5c", layers: ["#4f5d32", "#6b4a2e", "#2a2a22"], n: 20 },
+  fleck: { base: "#7f8456", style: "fleck", layers: ["#4a5a2c", "#6b7a3c", "#5c3d26", "#1f1f1a"] },
+  tiger: { base: "#6f7a45", style: "tiger", layers: ["#3a4a26", "#1d1d17"] },
+  multi: { base: "#b7a57e", style: "multi", layers: ["#8c8a5a", "#6e7a45", "#7a5a3c", "#3f3a2a", "#e4d6b0"] },
+  choco: { base: "#d9c59a", style: "choco", layers: ["#a08058", "#7a5a3a", "#1e1e1e", "#f5f0e6"] },
+  splinter: { base: "#9aa07a", style: "splinter", layers: ["#5f6e44", "#6e5a3e", "#3f4a2e"] },
+  berezka: { base: "#c9cdb8", style: "berezka", layers: ["#7d8a5a", "#5c6b42", "#a3a98a"] },
+};
+
+// ===== realistické textúry (po pixeloch, bezšvové) =====
+function pxTexture(c, g, S, rnd) {
+  const per = (G) => { const v = Array.from({ length: G * G }, () => rnd()); return (x, y) => { const fx = x / S * G, fy = y / S * G, x0 = Math.floor(fx), y0 = Math.floor(fy), tx = fx - x0, ty = fy - y0, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty), V = (i, j) => v[((j % G + G) % G) * G + ((i % G + G) % G)]; const a = V(x0, y0) + (V(x0 + 1, y0) - V(x0, y0)) * sx, b = V(x0, y0 + 1) + (V(x0 + 1, y0 + 1) - V(x0, y0 + 1)) * sx; return a + (b - a) * sy; }; };
+  const n4 = per(4), n8 = per(8), n16 = per(16), n32 = per(32), n64 = per(64);
+  const fbm = (x, y) => (n4(x, y) * .5 + n8(x, y) * .25 + n16(x, y) * .14 + n32(x, y) * .07 + n64(x, y) * .04) / 1;
+  const fbm2 = (x, y) => fbm(x + 97, y + 41);
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const ramp = (stops, t) => { t = Math.max(0, Math.min(1, t)); const n = stops.length - 1, i = Math.min(n - 1, Math.floor(t * n)); return mix(stops[i], stops[i + 1], t * n - i); };
+  const hsl = (h, s2, l) => { h = ((h % 360) + 360) % 360 / 360; const q = l < .5 ? l * (1 + s2) : l + s2 - l * s2, p = 2 * l - q, f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; }; return [f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255]; };
+  const td = (ax, ay, bx, by) => { let dx = Math.abs(ax - bx), dy = Math.abs(ay - by); dx = Math.min(dx, S - dx); dy = Math.min(dy, S - dy); return [dx, dy]; };
+  const seeds = n => Array.from({ length: n }, () => [rnd() * S, rnd() * S, rnd()]);
+  const vor = (pts, x, y) => { let f1 = 1e9, f2 = 1e9, id = 0; for (let i = 0; i < pts.length; i++) { const [dx, dy] = td(x, y, pts[i][0], pts[i][1]), d = Math.hypot(dx, dy); if (d < f1) { f2 = f1; f1 = d; id = i; } else if (d < f2) f2 = d; } return [f1, f2, id]; };
+  const img = g.createImageData(S, S), D = img.data, T = 2 * Math.PI / S;
+  const k = c.px; let pts = null, extra = null;
+  if (k === "lava" || k === "giraffe") pts = seeds(k === "lava" ? 26 : 22);
+  if (k === "leopard") { pts = seeds(30); extra = seeds(60); }
+  if (k === "galaxy") extra = Array.from({ length: 260 }, () => [rnd() * S, rnd() * S, rnd()]);
+  const L = c.layers && c.layers.map(hex);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    let col;
+    const wx = x + (fbm2(x, y) - .5) * 60, wy = y + (fbm(x + 13, y + 7) - .5) * 60;
+    if (k === "levels") { const v = fbm(wx, wy), n = L.length, f = Math.min(n - 1, Math.floor(Math.max(0, (v - .28) / .44) * n)); col = L[f]; if (c.glow) { const e = Math.abs(((v - .28) / .44 * n) % 1 - .5); if (e > .44 && f > 0) col = mix(col, [255, 255, 255], .5); } }
+    else if (k === "galaxy") { const v = fbm(wx, wy), v2 = fbm2(x * 1, y * 1); const neb = Math.pow(Math.max(0, v - .35) / .65, 1.6); col = mix([5, 3, 18], ramp([[30, 10, 70], [120, 40, 170], [230, 60, 150], [60, 140, 255], [200, 240, 255]], v2), Math.min(1, neb * 1.6)); }
+    else if (k === "tiedye") { const [dx, dy] = td(x, y, S / 2, S / 2), rr = Math.hypot(dx, dy); const h = rr * 2.6 + (fbm(x, y) - .5) * 420; col = hsl(h, .9, .55 + (fbm2(x, y) - .5) * .25); }
+    else if (k === "holo") { const v = fbm(wx, wy); const h = (Math.sin(x * T) + Math.sin(y * T)) * 90 + v * 360; col = hsl(h, .75, .8 + (fbm2(x, y) - .5) * .2); }
+    else if (k === "lava") { const [f1, f2] = vor(pts, wx * .6 + x * .4, wy * .6 + y * .4), e = f2 - f1, nz = fbm(x * 2, y * 2); if (e < 7) { const t = 1 - e / 7; col = ramp([[120, 20, 0], [255, 90, 0], [255, 190, 40], [255, 245, 170]], t * (.6 + nz * .6)); } else { const t = Math.min(1, (e - 7) / 30); col = mix([90, 30, 10], [28, 16, 12], t); col = mix(col, [10, 6, 5], nz * .5); } }
+    else if (k === "marble") { const v = Math.sin((x + y) * T * 2 + fbm(x, y) * 14), w2 = Math.abs(v); const base = mix([246, 244, 240], [228, 224, 218], fbm2(x, y)); col = w2 < .06 ? mix([110, 110, 112], base, w2 / .06) : w2 < .2 ? mix([190, 186, 180], base, (w2 - .06) / .14) : base; const v3 = Math.abs(Math.sin((x - y) * T * 3 + fbm2(x, y) * 10)); if (v3 < .025) col = mix([170, 150, 110], col, v3 / .025); }
+    else if (k === "zebra") { const v = Math.sin(x * T * 7 + (fbm(x, y) - .5) * 9 + Math.sin(y * T * 2) * 1.5); col = v > .05 + (fbm2(x, y) - .5) * .3 ? [18, 18, 18] : [250, 248, 244]; }
+    else if (k === "tiger") { const v = Math.sin(x * T * 8 + (fbm(x, y) - .5) * 9 + Math.sin(y * T * 2) * 1.4), m2 = fbm2(x * 2, y * 2); const base = ramp([[252, 240, 220], [240, 160, 60], [222, 112, 24], [200, 95, 20]], .25 + fbm(x + 50, y) * .9); col = v > .35 + Math.abs(Math.sin(y * T * 3 + m2 * 4)) * .55 ? [20, 14, 10] : base; }
+    else if (k === "giraffe") { const [f1, f2, id] = vor(pts, wx * .3 + x * .7, wy * .3 + y * .7), e = f2 - f1; col = e < 5 + fbm(x, y) * 4 ? [242, 228, 196] : mix([170, 96, 38], [120, 62, 22], pts[id][2] * .7 + fbm(x * 3, y * 3) * .3); }
+    else if (k === "cow") { const v = fbm(wx, wy); col = v > .58 ? [20, 20, 20] : mix([255, 255, 255], [232, 228, 222], fbm2(x, y)); }
+    else if (k === "leopard") { col = ramp([[244, 214, 150], [226, 170, 85], [205, 135, 55]], fbm(x, y)); }
+    else col = [128, 128, 128];
+    const i = (y * S + x) * 4; D[i] = col[0]; D[i + 1] = col[1]; D[i + 2] = col[2]; D[i + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  if (k === "leopard") {
+    const blob = (x, y, rx, ry, a) => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) { g.beginPath(); g.ellipse(x + ox, y + oy, rx, ry, a, 0, Math.PI * 2); g.fill(); } };
+    // rozety: tmavší stred + prerušený čierny okraj z niekoľkých kúskov
+    for (let i = 0; i < 34; i++) { const x = rnd() * S, y = rnd() * S, R = 13 + rnd() * 10, rot = rnd() * 6;
+      g.fillStyle = "rgba(165,95,35,.75)"; blob(x, y, R * .75, R * .62, rot);
+      g.fillStyle = "#24170e"; const nP = 4 + Math.floor(rnd() * 3); for (let j = 0; j < nP; j++) { const a = rot + j * Math.PI * 2 / nP + (rnd() - .5) * .5; blob(x + Math.cos(a) * R * .95, y + Math.sin(a) * R * .8, R * (.28 + rnd() * .15), R * (.16 + rnd() * .08), a + Math.PI / 2); } }
+    g.fillStyle = "#24170e"; for (let i = 0; i < 45; i++) blob(rnd() * S, rnd() * S, 2.5 + rnd() * 4, 2 + rnd() * 3, rnd() * 3);
+  }
+  if (k === "galaxy") extra.forEach(([x, y, m]) => { const rr = m < .9 ? .5 + m * .9 : 1.5 + (m - .9) * 20; const gr = g.createRadialGradient(x, y, 0, x, y, rr * 3); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.3, "rgba(220,230,255,.6)"); gr.addColorStop(1, "rgba(200,220,255,0)"); g.fillStyle = gr; for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) { g.beginPath(); g.arc(x + ox, y + oy, rr * 3, 0, Math.PI * 2); g.fill(); } if (m > .97) { g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x - rr * 5, y); g.lineTo(x + rr * 5, y); g.moveTo(x, y - rr * 5); g.lineTo(x, y + rr * 5); g.stroke(); } });
+}
+const camoTiles = {};
+function camoTile(kind) {
+  if (camoTiles[kind]) return camoTiles[kind];
+  const c = CAMO[kind] || CAMO.les, S = 320, t = document.createElement("canvas"); t.width = t.height = S; const g = t.getContext("2d");
+  let seed = [...kind].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) >>> 0; const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  g.fillStyle = c.base; g.fillRect(0, 0, S, S);
+  if (c.px) { pxTexture(c, g, S, rnd); return camoTiles[kind] = t; }
+  const wrap = fn => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) { g.save(); g.translate(ox, oy); fn(); g.restore(); } };
+  if (c.style === "fleck") {
+    c.layers.forEach((col, li) => { g.fillStyle = col; for (let cl = 0; cl < 34 - li * 6; cl++) { const cx = rnd() * S, cy = rnd() * S, m = 5 + rnd() * 9; for (let d = 0; d < m; d++) { const x = cx + (rnd() - .5) * 34, y = cy + (rnd() - .5) * 34, rr = 3.5 + rnd() * 4.5; wrap(() => { g.beginPath(); g.ellipse(x, y, rr, rr * (.75 + rnd() * .3), rnd() * 3, 0, Math.PI * 2); g.fill(); }); } } });
+  } else if (c.style === "tiger") {
+    c.layers.forEach((col, li) => { g.fillStyle = col; for (let i = 0; i < (c.many ? 22 : 16) - li * 4; i++) { const y = rnd() * S, x = rnd() * S, L = 90 + rnd() * 140, th = 6 + rnd() * 9, wv = rnd() * 6; wrap(() => { g.beginPath(); g.moveTo(x, y); for (let t = 0; t <= 1.001; t += .1) g.lineTo(x + L * t, y + Math.sin(t * 6 + wv) * 5 - th * Math.sin(t * Math.PI)); for (let t = 1; t >= -.001; t -= .1) g.lineTo(x + L * t, y + Math.sin(t * 6 + wv) * 5 + th * Math.sin(t * Math.PI) * .6); g.closePath(); g.fill(); }); } });
+  } else if (c.style === "splinter") {
+    c.layers.forEach((col, li) => { g.fillStyle = col; for (let i = 0; i < 12 - li * 3; i++) { const cx = rnd() * S, cy = rnd() * S, n = 4 + Math.floor(rnd() * 3), R = 25 + rnd() * 35, pts = Array.from({ length: n }, (_, j) => { const a = j / n * Math.PI * 2 + rnd() * .6; return [Math.cos(a) * R * (.5 + rnd()), Math.sin(a) * R * (.5 + rnd())]; }); wrap(() => { g.beginPath(); pts.forEach(([x, y]) => g.lineTo(cx + x, cy + y)); g.closePath(); g.fill(); }); } });
+    g.strokeStyle = "#2a2f22"; g.lineWidth = 1.5; for (let i = 0; i < 70; i++) { const x = rnd() * S, y = rnd() * S; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y - 12); g.stroke(); }
+  } else if (c.style === "galaxy") {
+    g.filter = "blur(18px)"; c.layers.forEach((col, li) => { g.fillStyle = col; g.globalAlpha = .55; for (let i = 0; i < 6; i++) { const x = rnd() * S, y = rnd() * S, rx = 40 + rnd() * 70, ry = 20 + rnd() * 40, a = rnd() * 3; wrap(() => { g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); g.fill(); }); } }); g.filter = "none"; g.globalAlpha = 1;
+    for (let i = 0; i < 140; i++) { const x = rnd() * S, y = rnd() * S, rr = rnd() < .9 ? .6 + rnd() * 1.2 : 2 + rnd() * 1.5; g.fillStyle = `rgba(255,255,255,${.5 + rnd() * .5})`; g.beginPath(); g.arc(x, y, rr, 0, Math.PI * 2); g.fill(); }
+  } else if (c.style === "tiedye") {
+    const L = c.layers; for (let rr = 260; rr > 0; rr -= 9) { const col = L[Math.floor(rr / 9) % L.length]; g.fillStyle = col; g.globalAlpha = .9; wrap(() => { g.beginPath(); for (let a = 0; a <= Math.PI * 2 + .01; a += .1) { const w2 = rr + Math.sin(a * 5 + rr * .05) * 10; g.lineTo(S / 2 + Math.cos(a) * w2, S / 2 + Math.sin(a) * w2); } g.closePath(); g.fill(); }); } g.globalAlpha = 1; g.filter = "blur(2px)"; g.drawImage(t, 0, 0); g.filter = "none";
+  } else if (c.style === "marble") {
+    c.layers.forEach((col, li) => { g.strokeStyle = col; for (let i = 0; i < 9 - li * 2; i++) { let x = rnd() * S, y = rnd() * S, an = rnd() * Math.PI * 2; g.lineWidth = .8 + rnd() * (li ? 2 : 3.5); g.globalAlpha = .45 + rnd() * .4; const pts = [[x, y]]; for (let k3 = 0; k3 < 40; k3++) { an += (rnd() - .5) * .5; x += Math.cos(an) * 8; y += Math.sin(an) * 8; pts.push([x, y]); } wrap(() => { g.beginPath(); pts.forEach(([px, py], j) => j ? g.lineTo(px, py) : g.moveTo(px, py)); g.stroke(); }); } }); g.globalAlpha = 1;
+  } else if (c.style === "stripes") {
+    const w2 = S / (c.layers.length * 2); g.save(); g.translate(S / 2, S / 2); g.rotate(-Math.PI / 4); for (let i = -40; i < 40; i++) { g.fillStyle = c.layers[((i % c.layers.length) + c.layers.length) % c.layers.length]; g.fillRect(i * w2 * Math.SQRT2 / 1, -S, w2 * Math.SQRT2 + 1, S * 2); } g.restore();
+  } else if (c.style === "leopard") {
+    for (let i = 0; i < 55; i++) { const x = rnd() * S, y = rnd() * S, rr = 12 + rnd() * 10, rot = rnd() * 3; wrap(() => { g.fillStyle = c.layers[1]; g.beginPath(); g.ellipse(x, y, rr * .8, rr * .6, rot, 0, Math.PI * 2); g.fill(); g.fillStyle = c.layers[0]; for (let k3 = 0; k3 < 4; k3++) { const a0 = rot + k3 * 1.6 + rnd() * .4; g.beginPath(); g.ellipse(x + Math.cos(a0) * rr, y + Math.sin(a0) * rr * .8, rr * .45, rr * .22, a0 + Math.PI / 2, 0, Math.PI * 2); g.fill(); } }); }
+  } else if (c.style === "giraffe") {
+    const N = 6, cs = S / N; g.fillStyle = c.base; g.fillRect(0, 0, S, S); for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = i * cs + cs * (.15 + rnd() * .1) + (j % 2) * cs * .3, y = j * cs + cs * (.12 + rnd() * .1), w3 = cs * .7, h3 = cs * .72, pts = Array.from({ length: 6 }, (_, q) => { const an = q * Math.PI / 3 + rnd() * .4; return [x + w3 / 2 + Math.cos(an) * w3 * (.42 + rnd() * .12), y + h3 / 2 + Math.sin(an) * h3 * (.42 + rnd() * .12)]; }); g.fillStyle = c.layers[(i + j) % 2]; wrap(() => { g.beginPath(); pts.forEach(([px, py], q) => q ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath(); g.fill(); }); }
+  } else if (c.style === "dots") {
+    const sp = 40; for (let y = 0; y < S; y += sp) for (let x = 0; x < S; x += sp) { g.fillStyle = c.layers[(x / sp + y / sp * 2) % c.layers.length]; g.beginPath(); g.arc(x + sp / 2 + ((y / sp) % 2 ? sp / 2 : 0), y + sp / 2, 11, 0, Math.PI * 2); g.fill(); if ((y / sp) % 2) { g.beginPath(); g.arc(x + sp / 2 - S + sp / 2, y + sp / 2, 11, 0, Math.PI * 2); g.fill(); } }
+  } else if (c.style === "checker") {
+    const q = 40; for (let y = 0; y < S; y += q) for (let x = 0; x < S; x += q) { g.fillStyle = ((x + y) / q) % 2 ? c.layers[0] : c.layers[1]; g.fillRect(x, y, q, q); }
+  } else if (c.style === "plaid") {
+    g.globalAlpha = .55; [[0, 80, 40], [1, 40, 14], [2, 64, 5]].forEach(([li, step, w3]) => { g.fillStyle = c.layers[li]; for (let p2 = li * 13; p2 < S; p2 += step) { g.fillRect(p2, 0, w3, S); g.fillRect(0, p2, S, w3); } }); g.globalAlpha = 1;
+  } else if (c.style === "icons") {
+    for (let i = 0; i < 48; i++) { const x = rnd() * S, y = rnd() * S, rr = 10 + rnd() * 12, rot = (rnd() - .5) * .8; g.fillStyle = c.layers[i % c.layers.length]; wrap(() => { g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); if (c.icon === "heart") { g.moveTo(0, rr * .9); g.bezierCurveTo(-rr * 1.6, -rr * .2, -rr * .6, -rr * 1.3, 0, -rr * .4); g.bezierCurveTo(rr * .6, -rr * 1.3, rr * 1.6, -rr * .2, 0, rr * .9); } else { for (let k3 = 0; k3 < 10; k3++) { const an = -Math.PI / 2 + k3 * Math.PI / 5, r3 = k3 % 2 ? rr * .45 : rr; g.lineTo(Math.cos(an) * r3, Math.sin(an) * r3); } g.closePath(); } g.fill(); g.restore(); }); }
+  } else if (c.style === "glitch") {
+    for (let i = 0; i < 70; i++) { const y = Math.floor(rnd() * S / 4) * 4, h3 = 2 + Math.floor(rnd() * 4) * 3, x = rnd() * S, w3 = 20 + rnd() * 160; g.fillStyle = c.layers[i % c.layers.length]; g.globalAlpha = .5 + rnd() * .5; wrap(() => g.fillRect(x, y, w3, h3)); } g.globalAlpha = 1;
+  } else if (c.style === "grad") {
+    const gr = c.vert ? g.createLinearGradient(0, 0, 0, S) : g.createLinearGradient(0, 0, S, 0); c.layers.forEach((col, i) => gr.addColorStop(i / (c.layers.length - 1), col)); g.fillStyle = gr; g.fillRect(0, 0, S, S);
+  } else if (c.style === "waves") {
+    c.layers.forEach((col, li) => { g.strokeStyle = col; g.lineWidth = 10 - li * 2; for (let y0 = li * 10; y0 < S + 40; y0 += 40) { g.beginPath(); for (let x = 0; x <= S; x += 4) g.lineTo(x, y0 + Math.sin(x / S * Math.PI * 4 + li) * 8); g.stroke(); } });
+  } else if (c.style === "confetti") {
+    for (let i = 0; i < 160; i++) { const x = rnd() * S, y = rnd() * S, rot = rnd() * 3; g.fillStyle = c.layers[i % c.layers.length]; wrap(() => { g.save(); g.translate(x, y); g.rotate(rot); if (i % 3) g.fillRect(-7, -3, 14, 6); else { g.beginPath(); g.arc(0, 0, 4, 0, Math.PI * 2); g.fill(); } g.restore(); }); }
+  } else if (c.style === "hex") {
+    const hx = 22, hy = hx * Math.sqrt(3) / 2; c.layers.forEach((col, li) => { g.fillStyle = col; for (let i = 0; i < 9 - li * 2; i++) { const bx = rnd() * S, by = rnd() * S, R = 50 + rnd() * 50; for (let yy = -R; yy < R; yy += hy) for (let xx = -R; xx < R; xx += hx) { const px = bx + xx + ((Math.round(yy / hy) % 2) ? hx / 2 : 0), py = by + yy; if (Math.hypot(xx, yy) > R * (.6 + rnd() * .4)) continue; wrap(() => { g.beginPath(); for (let k3 = 0; k3 < 6; k3++) { const an = k3 * Math.PI / 3 + Math.PI / 6; g.lineTo(px + Math.cos(an) * hx * .56, py + Math.sin(an) * hx * .56); } g.closePath(); g.fill(); }); } } });
+    g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 1; for (let yy = 0; yy < S + hy; yy += hy) for (let xx = 0; xx < S + hx; xx += hx) { const px = xx + ((Math.round(yy / hy) % 2) ? hx / 2 : 0); g.beginPath(); for (let k3 = 0; k3 < 6; k3++) { const an = k3 * Math.PI / 3 + Math.PI / 6; g.lineTo(px + Math.cos(an) * hx * .56, yy + Math.sin(an) * hx * .56); } g.closePath(); g.stroke(); }
+  } else if (c.style === "twig") {
+    c.layers.forEach((col, li) => { g.strokeStyle = col; g.fillStyle = col; for (let i = 0; i < 26 - li * 4; i++) { let x = rnd() * S, y = rnd() * S, an = rnd() * Math.PI * 2; const L = 40 + rnd() * 70, steps = 8; g.lineWidth = 2 + rnd() * 4; g.lineCap = "round"; const pts = [[x, y]]; for (let k3 = 0; k3 < steps; k3++) { an += (rnd() - .5) * .6; x += Math.cos(an) * L / steps; y += Math.sin(an) * L / steps; pts.push([x, y]); }
+      wrap(() => { g.beginPath(); pts.forEach(([px, py], j) => j ? g.lineTo(px, py) : g.moveTo(px, py)); g.stroke(); if (li >= 2) pts.forEach(([px, py], j) => { if (j % 2) { g.beginPath(); g.ellipse(px + 5, py, 7, 3.5, an + 1, 0, Math.PI * 2); g.fill(); } }); }); } });
+  } else if (c.style === "berezka") {
+    c.layers.forEach((col, li) => { g.fillStyle = col; for (let i = 0; i < 70 - li * 15; i++) { const x = rnd() * S, y = rnd() * S, w = 5 + rnd() * 7, h = 9 + rnd() * 10, a = rnd() * Math.PI; wrap(() => { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(0, -h); g.quadraticCurveTo(w, 0, 0, h); g.quadraticCurveTo(-w, 0, 0, -h); g.fill(); g.restore(); }); } });
+  } else if (c.style === "multi" || c.style === "choco") {
+    const soft = c.style === "multi"; const big = soft ? c.layers.slice(0, 3) : c.layers.slice(0, 2);
+    if (soft) g.filter = "blur(6px)";
+    big.forEach((col, li) => { g.fillStyle = col; for (let i = 0; i < 14 - li * 3; i++) { const x = rnd() * S, y = rnd() * S, rx = 25 + rnd() * 40, ry = 15 + rnd() * 30, a = rnd() * 3; wrap(() => { g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); g.fill(); }); } });
+    g.filter = "none";
+    const dark = c.layers[c.layers.length - (soft ? 2 : 2)], light = c.layers[c.layers.length - 1];
+    for (let i = 0; i < (soft ? 40 : 60); i++) { const x = rnd() * S, y = rnd() * S, rr = soft ? 3 + rnd() * 9 : 2.5 + rnd() * 4; wrap(() => { if (!soft) { g.fillStyle = light; g.beginPath(); g.arc(x + 2, y + 2, rr * 1.2, 0, Math.PI * 2); g.fill(); } g.fillStyle = dark; g.beginPath(); g.ellipse(x, y, rr * (soft ? 2.2 : 1), rr, rnd() * 3, 0, Math.PI * 2); g.fill(); }); }
+  } else if (c.digital) {
+    const q = 10, N = S / q; c.layers.forEach((col, li) => { g.fillStyle = col; for (let k2 = 0; k2 < 14; k2++) { let x = Math.floor(rnd() * N), y = Math.floor(rnd() * N); for (let st = 0; st < 26 - li * 5; st++) { for (const [dx, dy] of [[0, 0], [1, 0], [0, 1]]) g.fillRect(((x + dx + N) % N) * q, ((y + dy + N) % N) * q, q, q); x += Math.floor(rnd() * 3) - 1; y += Math.floor(rnd() * 3) - 1; } } });
+  } else {
+    c.layers.forEach((col, li) => { g.fillStyle = col; const n = c.n - li * 3;
+      for (let i = 0; i < n; i++) { const cx = rnd() * S, cy = rnd() * S, R = (li === c.layers.length - 1 ? 16 : 30) + rnd() * (li === c.layers.length - 1 ? 20 : 40), rot = c.rot != null ? c.rot + (rnd() - .5) * .3 : rnd() * Math.PI, el = c.el ? c.el * (.8 + rnd() * .4) : .45 + rnd() * .5, pts = 9, rs = Array.from({ length: pts }, () => .6 + rnd() * .65);
+        for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) { g.beginPath(); for (let j = 0; j <= pts; j++) { const a0 = j / pts * Math.PI * 2, a1 = (j + .5) / pts * Math.PI * 2, rr0 = R * rs[j % pts], rr1 = R * (rs[j % pts] + rs[(j + 1) % pts]) / 2;
+            const P0 = [Math.cos(a0) * rr0, Math.sin(a0) * rr0 * el], P1 = [Math.cos(a1) * rr1 * 1.1, Math.sin(a1) * rr1 * el * 1.1];
+            const tx = (p) => [cx + ox + p[0] * Math.cos(rot) - p[1] * Math.sin(rot), cy + oy + p[0] * Math.sin(rot) + p[1] * Math.cos(rot)];
+            const A = tx(P0), B = tx(P1); if (j === 0) g.moveTo(A[0], A[1]); else g.quadraticCurveTo(A[0], A[1], (A[0] + B[0]) / 2, (A[1] + B[1]) / 2); }
+          g.closePath(); g.fill(); } } });
+  }
+  return camoTiles[kind] = t;
+}
+function camoPattern(c2) { const pat = c2.createPattern(camoTile($("#camoKind").value), "repeat"); return pat; }
+function syncCamoSel() { $("#camoKind").classList.toggle("hidden", !(tool === "camo" || $("#fillMode").value === "camo" || (tool === "fill" && camoActive))); }
+$("#camoKind").addEventListener("change", () => { camoActive = true; renderColors(); });
+$("#fillMode").addEventListener("change", syncCamoSel);
+function setTool(t) { setTimeout(syncCamoSel); if (typeof ghostClear === "function") ghostClear(); tool = t; document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("on", b.dataset.tool === t)); cv.classList.toggle("pick", t === "picker"); }
 document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => setTool(b.dataset.tool));
 renderColors();
 
@@ -1428,7 +1801,7 @@ function composite(rasterUrl) {
 }
 
 // kreslenie
-const SHAPES = ["image3d", "line", "arrow", "rect", "rrect", "ellipse", "triangle", "diamond", "star", "heart", "cloud", "sticker", "text", "darrow", "pentagon", "hexagon", "octagon", "para", "plus", "moon", "ring", "bolt", "drop", "cloud2", "think", "check"];
+const SHAPES = ["image3d", "line", "arrow", "rect", "rrect", "ellipse", "triangle", "diamond", "star", "heart", "cloud", "sticker", "text", "darrow", "pentagon", "hexagon", "octagon", "para", "plus", "moon", "ring", "bolt", "drop", "cloud2", "think", "check", "rtri", "trap", "xcross", "semi", "quarter", "star4", "star6", "star8", "burst", "sun", "flower", "leaf", "gear", "barrow", "uarrow", "chevron", "capsule", "cube", "cyl", "frame", "shield", "crown", "house", "tree", "note", "smile", "eye", "fish", "banner", "tag", "badge", "egg", "puzzle", "cross", "lightbulb"];
 let shapeStart = null, shapeBase = null, mPts = null;
 function drawMarker() {
   ctx.putImageData(shapeBase, 0, 0); reset();
@@ -1448,15 +1821,17 @@ function setShadow(on) {
 }
 function reset() { ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; setShadow(false); }
 function line(a, b, w) { ctx.lineWidth = w; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-let hue = 0, dotAcc = 0;
+let mst = [0, 0, 1, null, 0], hue = 0, dotAcc = 0, stAcc = 0, dashOff = 0, zz = 1, zzLast = null, ribW = 0, skPts = [];
+function along(a, b, sp, fn) { const d = Math.hypot(b.x - a.x, b.y - a.y); if (!d) return; const an = Math.atan2(b.y - a.y, b.x - a.x); let pos = sp - stAcc; while (pos <= d) { fn(a.x + (b.x - a.x) * pos / d, a.y + (b.y - a.y) * pos / d, an); pos += sp; } stAcc = d - (pos - sp); }
 function stroke(a, b) {
   strokeCore(a, b);
-  if ($("#mirrorOn").checked && tool !== "smudge") strokeCore({ ...a, x: cv.width - a.x }, { ...b, x: cv.width - b.x });
+  if ($("#mirrorOn").checked && tool !== "smudge") { const keep = [stAcc, dashOff, zz, zzLast, ribW]; [stAcc, dashOff, zz, zzLast, ribW] = mst; strokeCore({ ...a, x: cv.width - a.x }, { ...b, x: cv.width - b.x }); mst = [stAcc, dashOff, zz, zzLast, ribW]; [stAcc, dashOff, zz, zzLast, ribW] = keep; }
 }
 function strokeCore(a, b) {
   const s = sz(), d = Math.hypot(b.x - a.x, b.y - a.y);
   reset();
   switch (tool) {
+    case "camo": ctx.globalAlpha = alpha(); ctx.strokeStyle = camoPattern(ctx); setShadow(true); line(a, b, s * 2.4); break;
     case "pen": ctx.globalAlpha = alpha(); ctx.strokeStyle = color; setShadow(true); line(a, b, s * (.6 + b.p * .8)); break;
     case "pencil": {
       ctx.globalAlpha = .55 * alpha(); ctx.strokeStyle = color; line(a, b, Math.max(1, s * .45));
@@ -1490,6 +1865,31 @@ function strokeCore(a, b) {
       ctx.drawImage(cv, a.x - r, a.y - r, r * 2, r * 2, b.x - r, b.y - r, r * 2, r * 2); ctx.restore(); break;
     }
     case "eraser": ctx.strokeStyle = "#f6f2ea"; line(a, b, s * 3); break;
+    case "crayon": { ctx.fillStyle = color; const n = Math.max(6, d * s * .25); for (let i = 0; i < n; i++) { const t = Math.random(), ox = (Math.random() - .5) * s * 1.6, oy = (Math.random() - .5) * s * 1.6; ctx.globalAlpha = (.35 + Math.random() * .5) * alpha(); ctx.fillRect(a.x + (b.x - a.x) * t + ox, a.y + (b.y - a.y) * t + oy, 1.6 * k(), 1.6 * k()); } break; }
+    case "oil": { const n = 7, nx = -(b.y - a.y) / (d || 1), ny = (b.x - a.x) / (d || 1); for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * s * .35; ctx.globalAlpha = .55 * alpha(); ctx.strokeStyle = shade(color, (i % 3 - 1) * .12); line({ x: a.x + nx * o, y: a.y + ny * o }, { x: b.x + nx * o, y: b.y + ny * o }, s * .5); } break; }
+    case "hatch": ctx.globalAlpha = .8 * alpha(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(1, s * .18); along(a, b, Math.max(3, s * .5), (x, y) => { ctx.beginPath(); ctx.moveTo(x - s, y + s); ctx.lineTo(x + s, y - s); ctx.stroke(); }); break;
+    case "sketch": { ctx.globalAlpha = .35 * alpha(); ctx.strokeStyle = color; skPts.push(b); line(a, b, Math.max(1, s * .3)); ctx.lineWidth = Math.max(1, s * .12); for (let i = Math.max(0, skPts.length - 40); i < skPts.length - 1; i++) { const q = skPts[i], dd = Math.hypot(q.x - b.x, q.y - b.y); if (dd < 60 * k() && Math.random() < .3) { ctx.globalAlpha = .12 * alpha(); ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } } break; }
+    case "dashed": ctx.globalAlpha = alpha(); ctx.strokeStyle = color; ctx.setLineDash([s * 2.5, s * 1.8]); ctx.lineDashOffset = -dashOff; ctx.lineCap = "butt"; ctx.lineWidth = s; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]); dashOff += d; break;
+    case "double": { const nx = -(b.y - a.y) / (d || 1), ny = (b.x - a.x) / (d || 1), o = s * .9; ctx.globalAlpha = alpha(); ctx.strokeStyle = color; [-o, o].forEach(q => line({ x: a.x + nx * q, y: a.y + ny * q }, { x: b.x + nx * q, y: b.y + ny * q }, Math.max(1, s * .45))); break; }
+    case "outline": ctx.globalAlpha = alpha(); ctx.strokeStyle = shade(color, -.55); line(a, b, s * 2); ctx.strokeStyle = "#ffffff"; line(a, b, s * 1.2); break;
+    case "zigzag": { ctx.globalAlpha = alpha(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(1, s * .5); ctx.lineJoin = "miter"; const nx = -(b.y - a.y) / (d || 1), ny = (b.x - a.x) / (d || 1); along(a, b, Math.max(4, s * 1.5), (x, y) => { zz = -zz; const px = x + nx * zz * s * 1.3, py = y + ny * zz * s * 1.3; if (zzLast) { ctx.beginPath(); ctx.moveTo(zzLast.x, zzLast.y); ctx.lineTo(px, py); ctx.stroke(); } zzLast = { x: px, y: py }; }); break; }
+    case "wave": { ctx.globalAlpha = alpha(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(1, s * .5); ctx.lineCap = "round"; const nx = -(b.y - a.y) / (d || 1), ny = (b.x - a.x) / (d || 1); along(a, b, 2 * k(), (x, y) => { dashOff += 2 * k(); const w = Math.sin(dashOff / (s * 1.2 + 4)) * s * 1.2, px = x + nx * w, py = y + ny * w; if (zzLast) { ctx.beginPath(); ctx.moveTo(zzLast.x, zzLast.y); ctx.lineTo(px, py); ctx.stroke(); } zzLast = { x: px, y: py }; }); break; }
+    case "ribbon": { const nx = -(b.y - a.y) / (d || 1), ny = (b.x - a.x) / (d || 1); dashOff += d; const w = s * 1.6 * Math.cos(dashOff / (s * 6 + 20)); ctx.globalAlpha = alpha(); ctx.fillStyle = w > 0 ? color : shade(color, -.35); ctx.beginPath(); ctx.moveTo(a.x + nx * (ribW || w), a.y + ny * (ribW || w)); ctx.lineTo(b.x + nx * w, b.y + ny * w); ctx.lineTo(b.x - nx * w, b.y - ny * w); ctx.lineTo(a.x - nx * (ribW || w), a.y - ny * (ribW || w)); ctx.closePath(); ctx.fill(); ribW = w; break; }
+    case "tape": { const nx = -(b.y - a.y) / (d || 1), ny = (b.x - a.x) / (d || 1), w = s * 2; ctx.globalAlpha = .55 * alpha(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(a.x + nx * w, a.y + ny * w); ctx.lineTo(b.x + nx * w, b.y + ny * w); ctx.lineTo(b.x - nx * w, b.y - ny * w); ctx.lineTo(a.x - nx * w, a.y - ny * w); ctx.closePath(); ctx.fill(); ctx.globalAlpha = .35 * alpha(); ctx.strokeStyle = "#fff"; ctx.lineWidth = Math.max(1, s * .3); along(a, b, s * 1.4, (x, y) => { ctx.beginPath(); ctx.moveTo(x + nx * w, y + ny * w); ctx.lineTo(x - nx * w, y - ny * w); ctx.stroke(); }); break; }
+    case "chain": ctx.globalAlpha = alpha(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, s * .35); along(a, b, s * 2.2, (x, y, an) => { zz = -zz; ctx.save(); ctx.translate(x, y); ctx.rotate(an); ctx.beginPath(); ctx.ellipse(0, 0, s * 1.5, zz > 0 ? s * .8 : s * .25, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }); break;
+    case "pixel": { const q = Math.max(4, Math.round(s * 1.2)); ctx.globalAlpha = alpha(); ctx.fillStyle = color; along(a, b, q / 2, (x, y) => ctx.fillRect(Math.floor(x / q) * q, Math.floor(y / q) * q, q, q)); break; }
+    case "hearts": along(a, b, s * 3, (x, y) => { ctx.globalAlpha = alpha(); ctx.fillStyle = color; const r2 = s * (.8 + Math.random() * .6); ctx.save(); ctx.translate(x, y); ctx.rotate((Math.random() - .5) * .8); ctx.beginPath(); ctx.moveTo(0, r2 * .9); ctx.bezierCurveTo(-r2 * 1.6, -r2 * .2, -r2 * .6, -r2 * 1.3, 0, -r2 * .4); ctx.bezierCurveTo(r2 * .6, -r2 * 1.3, r2 * 1.6, -r2 * .2, 0, r2 * .9); ctx.fill(); ctx.restore(); }); break;
+    case "stars": along(a, b, s * 3, (x, y) => { ctx.globalAlpha = alpha(); const r2 = s * (.7 + Math.random() * .8); ctx.fillStyle = Math.random() < .3 ? "#ffd166" : color; ctx.beginPath(); for (let i = 0; i < 10; i++) { const an = -Math.PI / 2 + i * Math.PI / 5 + Math.random() * .05, rr = i % 2 ? r2 * .45 : r2; ctx.lineTo(x + Math.cos(an) * rr, y + Math.sin(an) * rr); } ctx.closePath(); ctx.fill(); }); break;
+    case "bubbles": along(a, b, s * 1.5, (x, y) => { const r2 = s * (.4 + Math.random() * 1.2), ox = (Math.random() - .5) * s * 2, oy = (Math.random() - .5) * s * 2; ctx.globalAlpha = .7 * alpha(); ctx.strokeStyle = color; ctx.lineWidth = Math.max(1, s * .12); ctx.beginPath(); ctx.arc(x + ox, y + oy, r2, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = .6 * alpha(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x + ox - r2 * .35, y + oy - r2 * .35, r2 * .2, 0, Math.PI * 2); ctx.fill(); }); break;
+    case "confetti": along(a, b, s * .8, (x, y) => { ctx.globalAlpha = alpha(); ctx.fillStyle = `hsl(${Math.random() * 360},85%,58%)`; ctx.save(); ctx.translate(x + (Math.random() - .5) * s * 3, y + (Math.random() - .5) * s * 3); ctx.rotate(Math.random() * 3); ctx.fillRect(-s * .35, -s * .15, s * .7, s * .3); ctx.restore(); }); break;
+    case "snow": along(a, b, s * 2.5, (x, y) => { const r2 = s * (.6 + Math.random() * .7), X = x + (Math.random() - .5) * s * 2, Y = y + (Math.random() - .5) * s * 2; ctx.globalAlpha = alpha(); ctx.strokeStyle = color === "#000000" ? "#9ed0ff" : color; ctx.lineWidth = Math.max(1, s * .12); ctx.lineCap = "round"; for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3, ex = X + Math.cos(an) * r2, ey = Y + Math.sin(an) * r2; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(ex, ey); ctx.moveTo(X + Math.cos(an) * r2 * .6, Y + Math.sin(an) * r2 * .6); ctx.lineTo(X + Math.cos(an + .5) * r2 * .85, Y + Math.sin(an + .5) * r2 * .85); ctx.stroke(); } }); break;
+    case "fire": along(a, b, Math.max(2, s * .4), (x, y) => { for (let i = 0; i < 3; i++) { const r2 = s * (.3 + Math.random() * .9), X = x + (Math.random() - .5) * s, Y = y - Math.random() * s * 1.5; const gr = ctx.createRadialGradient(X, Y, 0, X, Y, r2); gr.addColorStop(0, "rgba(255,245,180,.9)"); gr.addColorStop(.4, "rgba(255,150,30,.6)"); gr.addColorStop(1, "rgba(220,30,0,0)"); ctx.globalAlpha = alpha(); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(X, Y, r2, 0, Math.PI * 2); ctx.fill(); } }); break;
+    case "flowers": along(a, b, s * 3.2, (x, y) => { const r2 = s * (.6 + Math.random() * .5), rot = Math.random() * 3; ctx.globalAlpha = alpha(); ctx.fillStyle = color; for (let i = 0; i < 5; i++) { const an = rot + i * Math.PI * 2 / 5; ctx.beginPath(); ctx.ellipse(x + Math.cos(an) * r2, y + Math.sin(an) * r2, r2 * .75, r2 * .5, an, 0, Math.PI * 2); ctx.fill(); } ctx.fillStyle = "#ffd43b"; ctx.beginPath(); ctx.arc(x, y, r2 * .5, 0, Math.PI * 2); ctx.fill(); }); break;
+    case "leaves": along(a, b, s * 2.2, (x, y, an) => { zz = -zz; const r2 = s * (1 + Math.random() * .5); ctx.globalAlpha = alpha(); ctx.fillStyle = shade(color === "#000000" ? "#2f9e44" : color, (Math.random() - .5) * .4); ctx.save(); ctx.translate(x, y); ctx.rotate(an + zz * .9); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(r2 * .8, -r2 * .55, r2 * 2, 0); ctx.quadraticCurveTo(r2 * .8, r2 * .55, 0, 0); ctx.fill(); ctx.restore(); }); break;
+    case "grass": along(a, b, Math.max(2, s * .35), (x, y) => { const h = s * (1.5 + Math.random() * 2.5), lean = (Math.random() - .5) * s * 1.5; ctx.globalAlpha = alpha(); ctx.strokeStyle = shade(color === "#000000" ? "#37b24d" : color, (Math.random() - .5) * .5); ctx.lineWidth = Math.max(1, s * .15); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + lean * .3, y - h * .6, x + lean, y - h); ctx.stroke(); }); break;
+    case "fur": along(a, b, Math.max(1.5, s * .25), (x, y, an) => { const L = s * (1 + Math.random() * 1.5), dir = an + Math.PI / 2 + (Math.random() - .5) * .9 + (Math.random() < .5 ? Math.PI : 0); ctx.globalAlpha = .7 * alpha(); ctx.strokeStyle = shade(color, (Math.random() - .5) * .35); ctx.lineWidth = Math.max(.8, s * .08); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(dir) * L, y + Math.sin(dir) * L); ctx.stroke(); }); break;
+    case "lighten": case "darken": ctx.globalAlpha = .18 * alpha(); ctx.globalCompositeOperation = tool === "lighten" ? "screen" : "multiply"; ctx.strokeStyle = tool === "lighten" ? "#ffffff" : "#555555"; line(a, b, s * 2.5); break;
+    case "blur": { const R = Math.ceil(s * 2), x0 = Math.max(0, Math.floor(b.x - R)), y0 = Math.max(0, Math.floor(b.y - R)), w = Math.min(cv.width - x0, R * 2), h = Math.min(cv.height - y0, R * 2); if (w > 2 && h > 2) { const tc = document.createElement("canvas"); tc.width = w; tc.height = h; tc.getContext("2d").drawImage(cv, x0, y0, w, h, 0, 0, w, h); ctx.save(); ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, Math.PI * 2); ctx.clip(); ctx.filter = `blur(${Math.max(1, s * .35)}px)`; ctx.drawImage(tc, x0, y0); ctx.filter = "none"; ctx.restore(); } break; }
     case "watercolor": {
       const r = s * 2.2, steps = Math.max(1, Math.ceil(d / (r / 2)));
       for (let i = 0; i <= steps; i++) {
@@ -1550,6 +1950,35 @@ function pathShape(t, x1, y1, x2, y2) {
   else if (t === "drop") { ctx.moveTo(cx, y); ctx.bezierCurveTo(cx + w * .1, y + h * .3, x + w, y + h * .45, x + w, y + h * .68); ctx.arc(cx, y + h * .68, w / 2, 0, Math.PI, false); ctx.bezierCurveTo(x, y + h * .45, cx - w * .1, y + h * .3, cx, y); ctx.closePath(); }
   else if (t === "cloud2") { const b = [[.25, .62, .22], [.45, .42, .28], [.7, .48, .24], [.85, .65, .17], [.55, .7, .25]]; ctx.moveTo(x + w * .15, y + h * .85); ctx.lineTo(x + w * .88, y + h * .85); b.forEach(([bx, by, br]) => { ctx.moveTo(x + w * (bx + br), y + h * by); ctx.ellipse(x + w * bx, y + h * by, w * br, h * br * 1.15, 0, 0, Math.PI * 2); }); }
   else if (t === "think") { ctx.ellipse(cx, y + h * .38, w / 2, h * .38, 0, 0, Math.PI * 2); ctx.moveTo(x + w * .22 + w * .07, y + h * .84); ctx.ellipse(x + w * .22, y + h * .84, w * .07, h * .06, 0, 0, Math.PI * 2); ctx.moveTo(x + w * .1 + w * .04, y + h * .96); ctx.ellipse(x + w * .1, y + h * .96, w * .04, h * .035, 0, 0, Math.PI * 2); }
+  else if (t === "rtri") poly(x, y, w, h, [[0, 0], [1, 1], [0, 1]]);
+  else if (t === "trap") poly(x, y, w, h, [[.22, 0], [.78, 0], [1, 1], [0, 1]]);
+  else if (t === "xcross") poly(x, y, w, h, [[.2, 0], [.5, .3], [.8, 0], [1, .2], [.7, .5], [1, .8], [.8, 1], [.5, .7], [.2, 1], [0, .8], [.3, .5], [0, .2]]);
+  else if (t === "semi") { ctx.ellipse(cx, y + h, w / 2, h, 0, Math.PI, 0); ctx.closePath(); }
+  else if (t === "quarter") { ctx.moveTo(x, y + h); ctx.ellipse(x, y + h, w, h, 0, -Math.PI / 2, 0); ctx.closePath(); }
+  else if (t === "star4" || t === "star6" || t === "star8" || t === "burst" || t === "badge") { const n = { star4: 4, star6: 6, star8: 8, burst: 12, badge: 20 }[t], inn = { star4: .3, star6: .55, star8: .5, burst: .62, badge: .86 }[t]; for (let i = 0; i < n * 2; i++) { const an = -Math.PI / 2 + i * Math.PI / n, rr = i % 2 ? inn * (t === "burst" ? (.85 + ((i * 37) % 10) / 40) : 1) : 1; const px = cx + Math.cos(an) * w / 2 * rr, py = cy + Math.sin(an) * h / 2 * rr; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); }
+  else if (t === "sun") { ctx.ellipse(cx, cy, w * .28, h * .28, 0, 0, Math.PI * 2); for (let i = 0; i < 12; i++) { const an = i * Math.PI / 6, a1 = an - .12, a2 = an + .12; ctx.moveTo(cx + Math.cos(a1) * w * .34, cy + Math.sin(a1) * h * .34); ctx.lineTo(cx + Math.cos(an) * w * .5, cy + Math.sin(an) * h * .5); ctx.lineTo(cx + Math.cos(a2) * w * .34, cy + Math.sin(a2) * h * .34); ctx.closePath(); } }
+  else if (t === "flower") { for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3, px = cx + Math.cos(an) * w * .26, py = cy + Math.sin(an) * h * .26; ctx.moveTo(px + w * .22, py); ctx.ellipse(px, py, w * .22, h * .22, 0, 0, Math.PI * 2); } ctx.moveTo(cx + w * .2, cy); ctx.ellipse(cx, cy, w * .2, h * .2, 0, 0, Math.PI * 2); }
+  else if (t === "leaf") { ctx.moveTo(x, y + h); ctx.bezierCurveTo(x, y + h * .2, x + w * .4, y, x + w, y); ctx.bezierCurveTo(x + w, y + h * .6, x + w * .6, y + h, x, y + h); ctx.closePath(); }
+  else if (t === "gear") { const n = 10; for (let i = 0; i < n * 4; i++) { const an = i * Math.PI * 2 / (n * 4) - Math.PI / 2, rr = (i % 4 === 1 || i % 4 === 2) ? .5 : .38; const px = cx + Math.cos(an) * w * rr, py = cy + Math.sin(an) * h * rr; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); ctx.moveTo(cx + w * .15, cy); ctx.ellipse(cx, cy, w * .15, h * .15, 0, 0, Math.PI * 2); }
+  else if (t === "barrow") poly(x, y, w, h, [[0, .3], [.6, .3], [.6, 0], [1, .5], [.6, 1], [.6, .7], [0, .7]]);
+  else if (t === "uarrow") poly(x, y, w, h, [[.5, 0], [1, .45], [.7, .45], [.7, 1], [.3, 1], [.3, .45], [0, .45]]);
+  else if (t === "chevron") poly(x, y, w, h, [[0, 0], [.55, 0], [1, .5], [.55, 1], [0, 1], [.45, .5]]);
+  else if (t === "capsule") ctx.roundRect(x, y, w, h, Math.min(w, h) / 2);
+  else if (t === "cube") poly(x, y, w, h, [[.5, 0], [1, .25], [1, .75], [.5, 1], [0, .75], [0, .25]]);
+  else if (t === "cyl") { ctx.moveTo(x, y + h * .12); ctx.ellipse(cx, y + h * .12, w / 2, h * .12, 0, Math.PI, 0); ctx.lineTo(x + w, y + h * .88); ctx.ellipse(cx, y + h * .88, w / 2, h * .12, 0, 0, Math.PI); ctx.closePath(); }
+  else if (t === "frame") { ctx.rect(x, y, w, h); const b = Math.min(w, h) * .14; ctx.moveTo(x + b, y + b); ctx.rect(x + b, y + b, w - 2 * b, h - 2 * b); }
+  else if (t === "shield") { ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + h * .45); ctx.bezierCurveTo(x + w, y + h * .8, cx + w * .1, y + h * .9, cx, y + h); ctx.bezierCurveTo(cx - w * .1, y + h * .9, x, y + h * .8, x, y + h * .45); ctx.closePath(); }
+  else if (t === "crown") poly(x, y, w, h, [[0, .2], [.25, .55], [.5, 0], [.75, .55], [1, .2], [.9, 1], [.1, 1]]);
+  else if (t === "house") poly(x, y, w, h, [[.5, 0], [1, .45], [.86, .45], [.86, 1], [.14, 1], [.14, .45], [0, .45]]);
+  else if (t === "tree") poly(x, y, w, h, [[.5, 0], [.78, .3], [.66, .3], [.9, .58], [.74, .58], [1, .85], [.58, .85], [.58, 1], [.42, 1], [.42, .85], [0, .85], [.26, .58], [.1, .58], [.34, .3], [.22, .3]]);
+  else if (t === "note") { ctx.ellipse(x + w * .3, y + h * .82, w * .28, h * .16, -.35, 0, Math.PI * 2); ctx.moveTo(x + w * .52, y + h * .8); ctx.lineTo(x + w * .52, y); ctx.lineTo(x + w * .64, y); ctx.bezierCurveTo(x + w * .7, y + h * .2, x + w, y + h * .2, x + w * .95, y + h * .45); ctx.bezierCurveTo(x + w * .85, y + h * .3, x + w * .7, y + h * .25, x + w * .64, y + h * .25); ctx.lineTo(x + w * .64, y + h * .8); ctx.closePath(); }
+  else if (t === "smile" || t === "egg" || t === "lightbulb") { if (t === "smile") ctx.ellipse(cx, cy, w / 2, h / 2, 0, 0, Math.PI * 2); else if (t === "egg") { ctx.moveTo(cx, y); ctx.bezierCurveTo(x + w * 1.05, y, x + w, y + h, cx, y + h); ctx.bezierCurveTo(x, y + h, x - w * .05, y, cx, y); } else { ctx.moveTo(x + w * .3, y + h * .72); ctx.bezierCurveTo(x - w * .05, y + h * .45, x + w * .05, y, cx, y); ctx.bezierCurveTo(x + w * .95, y, x + w * 1.05, y + h * .45, x + w * .7, y + h * .72); ctx.lineTo(x + w * .68, y + h * .9); ctx.quadraticCurveTo(cx, y + h * 1.04, x + w * .32, y + h * .9); ctx.closePath(); } }
+  else if (t === "eye") { ctx.moveTo(x, cy); ctx.quadraticCurveTo(cx, y - h * .3, x + w, cy); ctx.quadraticCurveTo(cx, y + h * 1.3, x, cy); ctx.closePath(); }
+  else if (t === "fish") { ctx.moveTo(x + w * .72, cy); ctx.bezierCurveTo(x + w * .5, y - h * .1, x, y + h * .1, x, cy); ctx.bezierCurveTo(x, y + h * .9, x + w * .5, y + h * 1.1, x + w * .72, cy); ctx.lineTo(x + w, y + h * .15); ctx.lineTo(x + w, y + h * .85); ctx.closePath(); }
+  else if (t === "banner") poly(x, y, w, h, [[0, .22], [1, .22], [.86, .5], [1, .78], [0, .78], [.14, .5]]);
+  else if (t === "tag") { poly(x, y, w, h, [[0, 0], [.72, 0], [1, .5], [.72, 1], [0, 1]]); ctx.moveTo(x + w * .72, cy); ctx.ellipse(x + w * .66, cy, Math.min(w, h) * .07, Math.min(w, h) * .07, 0, 0, Math.PI * 2); }
+  else if (t === "puzzle") { const q = Math.min(w, h); ctx.moveTo(x, y + h * .15); ctx.lineTo(x + w * .38, y + h * .15); ctx.arc(x + w * .5, y + h * .09, q * .12, Math.PI * .7, Math.PI * .3, false); ctx.lineTo(x + w, y + h * .15); ctx.lineTo(x + w, y + h * .45); ctx.arc(x + w + q * .06, y + h * .57, q * .12, Math.PI * 1.2, Math.PI * .8, false); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath(); }
+  else if (t === "cross") poly(x, y, w, h, [[.38, 0], [.62, 0], [.62, .38], [1, .38], [1, .62], [.62, .62], [.62, 1], [.38, 1], [.38, .62], [0, .62], [0, .38], [.38, .38]]);
   else if (t === "cloud") { const bh = h * .78; ctx.roundRect(x, y, w, bh, Math.min(w, bh) * .35); ctx.moveTo(x + w * .22, y + bh - 2); ctx.lineTo(x + w * .14, y + h); ctx.lineTo(x + w * .4, y + bh - 2); }
 }
 function drawShape(t, a, b) {
@@ -1568,22 +1997,43 @@ function drawShape(t, a, b) {
     if (t === "arrow") { const ang = Math.atan2(b.y - a.y, b.x - a.x), L = Math.max(s * 4, 18 * k()); ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - L * Math.cos(ang - .45), b.y - L * Math.sin(ang - .45)); ctx.lineTo(b.x - L * Math.cos(ang + .45), b.y - L * Math.sin(ang + .45)); ctx.closePath(); ctx.fillStyle = color; ctx.fill(); }
     reset(); return;
   }
-  const mode = $("#fillMode").value, FR = t === "ring" ? "evenodd" : "nonzero";
+  const mode = $("#fillMode").value, FR = ["ring", "gear", "frame", "tag"].includes(t) ? "evenodd" : "nonzero";
   pathShape(t, a.x, a.y, b.x, b.y);
   if (mode === "grad") {
     const g = ctx.createLinearGradient(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x), Math.max(a.y, b.y));
     g.addColorStop(0, shade(color, .55)); g.addColorStop(.45, color); g.addColorStop(1, shade(color, -.55));
     ctx.fillStyle = g; ctx.fill(FR); setShadow(false);
     ctx.save(); ctx.clip(FR); const hl = ctx.createRadialGradient(Math.min(a.x, b.x) + Math.abs(b.x - a.x) * .3, Math.min(a.y, b.y) + Math.abs(b.y - a.y) * .25, 0, Math.min(a.x, b.x) + Math.abs(b.x - a.x) * .3, Math.min(a.y, b.y) + Math.abs(b.y - a.y) * .25, Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) * .45); hl.addColorStop(0, "rgba(255,255,255,.45)"); hl.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = hl; ctx.fill(FR); ctx.restore();
+  } else if (mode === "camo") {
+    ctx.fillStyle = camoPattern(ctx); ctx.fill(FR); setShadow(false); ctx.lineWidth = Math.max(2, s * .5); ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.stroke();
   } else {
     if (mode === "fill" || mode === "both") { ctx.fillStyle = color; ctx.fill(FR); if (mode === "both") setShadow(false); }
     if (mode === "stroke" || mode === "both") { if (mode === "both") { ctx.strokeStyle = shade(color, -.5); } ctx.stroke(); }
   }
+  shapeDeco(t, a, b, mode, s);
   reset();
+}
+function shapeDeco(t, a, b, mode, s) {
+  if (!["cube", "cyl", "smile", "eye", "fish", "lightbulb"].includes(t)) return;
+  const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y), cx = x + w / 2, cy = y + h / 2;
+  setShadow(false); const ink = mode === "stroke" ? color : shade(color, -.55); ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = Math.max(1.5, s * .6); ctx.globalAlpha = alpha();
+  ctx.beginPath();
+  if (t === "cube") { ctx.moveTo(x, y + h * .25); ctx.lineTo(cx, y + h * .5); ctx.lineTo(x + w, y + h * .25); ctx.moveTo(cx, y + h * .5); ctx.lineTo(cx, y + h); ctx.stroke();
+    if (mode !== "stroke") { ctx.globalAlpha = .18; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.moveTo(cx, y + h * .5); ctx.lineTo(x + w, y + h * .25); ctx.lineTo(x + w, y + h * .75); ctx.lineTo(cx, y + h); ctx.closePath(); ctx.fill(); ctx.globalAlpha = .2; ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(x + w, y + h * .25); ctx.lineTo(cx, y + h * .5); ctx.lineTo(x, y + h * .25); ctx.closePath(); ctx.fill(); } }
+  else if (t === "cyl") { ctx.ellipse(cx, y + h * .12, w / 2, h * .12, 0, 0, Math.PI); ctx.stroke(); }
+  else if (t === "smile") { ctx.ellipse(cx - w * .17, cy - h * .12, w * .06, h * .09, 0, 0, Math.PI * 2); ctx.ellipse(cx + w * .17, cy - h * .12, w * .06, h * .09, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.lineCap = "round"; ctx.ellipse(cx, cy + h * .02, w * .27, h * .24, 0, .2 * Math.PI, .8 * Math.PI); ctx.lineWidth = Math.max(2, Math.min(w, h) * .05); ctx.stroke(); }
+  else if (t === "eye") { ctx.ellipse(cx, cy, h * .3, h * .3, 0, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.fillStyle = "#fff"; ctx.ellipse(cx - h * .1, cy - h * .1, h * .08, h * .08, 0, 0, Math.PI * 2); ctx.fill(); }
+  else if (t === "fish") { ctx.ellipse(x + w * .2, cy - h * .08, h * .07, h * .07, 0, 0, Math.PI * 2); ctx.fill(); }
+  else if (t === "lightbulb") { ctx.lineWidth = Math.max(1.5, h * .025); for (const yy of [.76, .82, .88]) { ctx.moveTo(x + w * .32, y + h * yy); ctx.lineTo(x + w * .68, y + h * yy); } ctx.stroke(); }
 }
 
 // veci (nálepky) a text
 const STICKERS = {
+  "Smajlíky s pleťou": "👶🏻 👶🏼 👶🏽 👶🏾 👶🏿 👧🏻 👧🏼 👧🏽 👧🏾 👧🏿 🧒🏻 🧒🏼 🧒🏽 🧒🏾 🧒🏿 👦🏻 👦🏼 👦🏽 👦🏾 👦🏿 👩🏻 👩🏼 👩🏽 👩🏾 👩🏿 🧑🏻 🧑🏼 🧑🏽 🧑🏾 🧑🏿 👨🏻 👨🏼 👨🏽 👨🏾 👨🏿 👵🏻 👵🏼 👵🏽 👵🏾 👵🏿 🧓🏻 🧓🏼 🧓🏽 🧓🏾 🧓🏿 👴🏻 👴🏼 👴🏽 👴🏾 👴🏿 👸🏻 👸🏼 👸🏽 👸🏾 👸🏿 🤴🏻 🤴🏼 🤴🏽 🤴🏾 🤴🏿 🧔🏻 🧔🏼 🧔🏽 🧔🏾 🧔🏿 👮🏻 👮🏼 👮🏽 👮🏾 👮🏿 👷🏻 👷🏼 👷🏽 👷🏾 👷🏿 👋🏻 👋🏼 👋🏽 👋🏾 👋🏿 👍🏻 👍🏼 👍🏽 👍🏾 👍🏿 👌🏻 👌🏼 👌🏽 👌🏾 👌🏿 ✌🏻 ✌🏼 ✌🏽 ✌🏾 ✌🏿 🤞🏻 🤞🏼 🤞🏽 🤞🏾 🤞🏿 🤟🏻 🤟🏼 🤟🏽 🤟🏾 🤟🏿 👏🏻 👏🏼 👏🏽 👏🏾 👏🏿 🙌🏻 🙌🏼 🙌🏽 🙌🏾 🙌🏿 🙏🏻 🙏🏼 🙏🏽 🙏🏾 🙏🏿 💪🏻 💪🏼 💪🏽 💪🏾 💪🏿",
+  "Strašidielka": "👻 👽 👾 🤖 💩 🎃 👹 👺 🤡 💀 ☠️ 😈 👿 🧛 🧟 🧞 🧜 🧚 🧙 🦹 🦸 🕷️ 🕸️ 🦇 🐉 🦄 🧌 🪬 🔮 🕯️",
+  "Zvieracie tváričky": "🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐽 🐸 🐵 🐔 🐧 🐦 🐤 🐣 🦄 🐴 🐲 🐺 🐗 🦝 🦉 🐙 🐳 🐬 🐟 🦋 🐞 🐝",
+  "Láska a srdiečka": "💋 💌 💘 💝 💖 💗 💓 💞 💕 💟 ❣️ 💔 ❤️‍🔥 ❤️‍🩹 ❤️ 🩷 🧡 💛 💚 💙 🩵 💜 🤎 🖤 🩶 🤍 😍 🥰 😘 😻 💑 💏 🫶 🌹 💐",
+  "Textové smajlíky": "(◕‿◕) (｡♥‿♥｡) ʕ•ᴥ•ʔ (ᵔᴥᵔ) ¯\\_(ツ)_/¯ (╯°□°)╯︵┻━┻ ٩(◕‿◕)۶ (✿◠‿◠) (^_^) (^_~) (>_<) (T_T) (o_O) (¬_¬) (•‿•) ヽ(•‿•)ノ (づ｡◕‿‿◕｡)づ (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ (⌐■_■) (ʘ‿ʘ) (◡‿◡✿) (≧◡≦) (*^‿^*) (=^･ω･^=) (｡•́︿•̀｡) (ಥ﹏ಥ) (•_•) ┬─┬ノ(º_ºノ) ♪(´▽｀) (◠‿◠)",
   "Príroda": "☀️ 🌤️ ⛅ ☁️ 🌧️ ⛈️ 🌈 ❄️ ⭐ 🌙 🌳 🌲 🌴 🌵 🌻 🌷 🌹 🌸 🌼 🍀 🍁 🍂 🌊 ⛰️ 🏔️ 🌋 🔥 💧",
   "Zvieratá": "🐶 🐱 🐭 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦉 🦋 🐝 🐞 🐢 🐍 🐟 🐠 🐬 🐳 🦄 🐴 🦒",
   "Jedlo": "🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍒 🥝 🥕 🌽 🍕 🍔 🍟 🌭 🥪 🍝 🍣 🍦 🍩 🍪 🎂 🍰 🍫 🍬 ☕ 🧃",
@@ -1598,7 +2048,7 @@ const STICKERS = {
   "Škola a práca": "📚 📖 📝 ✏️ 🖊️ 📏 📐 📌 📎 🗂️ 📁 📊 📈 🗓️ 📅 ⏰ 💼 💻 🖥️ ⌨️ 🖨️ 📱 ☎️ ✉️ 📦 🧮 🔬 🔭",
   "Rastliny a záhrada": "🌱 🌿 ☘️ 🍃 🌾 🪴 🌳 🌲 🍄 🌰 🪵 🌺 🥀 🪷 🪻 💮 🏵️ 🌽 🍅 🥒 🥬 🧄 🧅 🥔 🍆 🫑",
   "Hudba a umenie": "🎵 🎶 🎼 🎤 🎧 🎷 🎺 🎸 🪕 🎻 🥁 🪘 🎹 🪗 🎨 🖌️ 🖍️ 🎭 🎬 📸 🩰 🎪",
-  "Tváre": "😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 😚 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🥵 🥶 🥴 😵 🤯 🤠 🥳 🥸 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 👻 👽 🤖 💩 🤡 👹 👺",
+  "Tváre": "😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 🫠 😉 😊 😇 🥰 😍 🤩 😘 😗 ☺️ 😚 😙 🥲 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🫢 🫣 🤫 🤔 🫡 🤐 🤨 😐 😑 😶 🫥 😶‍🌫️ 😏 😒 🙄 😬 😮‍💨 🤥 🫨 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🤧 🥵 🥶 🥴 😵 😵‍💫 🤯 🤠 🥳 🥸 😎 🤓 🧐 😕 🫤 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 🥹 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 ☠️ 💩 🤡 👹 👺 👻 👽 👾 🤖 😺 😸 😹 😻 😼 😽 🙀 😿 😾 🙈 🙉 🙊",
   "Mačky a opice": "😺 😸 😹 😻 😼 😽 🙀 😿 😾 🙈 🙉 🙊 🐒 🦍 🦧",
   "Ruky a gestá": "👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✍️ 💅 💪 🦾 🦵 🦶 👂 👃 👀 👁️ 👅 👄 🫶",
   "Ľudia a povolania": "👶 🧒 👦 👧 🧑 👱 👨 👩 🧓 👴 👵 👮 🕵️ 💂 👷 🤴 👸 👳 🧕 🤵 👰 🤰 🤱 👼 🎅 🤶 🦸 🦹 🧙 🧚 🧛 🧜 🧝 🧞 🧟 💆 💇 🚶 🏃 💃 🕺 👯 🧘 🛀 👨‍⚕️ 👩‍⚕️ 👨‍🍳 👩‍🍳 👨‍🎓 👩‍🎓 👨‍🏫 👩‍🏫 👨‍🌾 👩‍🌾 👨‍🔧 👩‍🔧 👨‍💻 👩‍💻 👨‍🎨 👩‍🎨 👨‍🚀 👩‍🚀 👨‍🚒 👩‍🚒 👨‍✈️ 👩‍✈️ 👪",
@@ -1636,7 +2086,7 @@ function renderStickers() {
   const cats = (stRecent.length ? ["Naposledy"] : []).concat(Object.keys(STICKERS));
   $("#scats").innerHTML = cats.map(c => `<button class="scat${c === stickCat && !$("#stSearch").value ? " on" : ""}" data-c="${c}">${c === "Naposledy" ? "🕘 Naposledy" : c}</button>`).join("");
   const list = stickerList();
-  $("#sgrid").innerHTML = list.length ? list.map(e => `<button class="st${e === sticker ? " on" : ""}" data-e="${e}" aria-label="${e}">${e}</button>`).join("") : `<span class="size">Nič sa nenašlo – skús iné slovo alebo vyber skupinu.</span>`;
+  $("#sgrid").innerHTML = list.length ? list.map(e => `<button class="st${e === sticker ? " on" : ""}${/[\x20-\x7e]/.test(e) || e.length > 4 && !/\p{Extended_Pictographic}/u.test(e) ? " kao" : ""}" data-e="${esc(e)}" aria-label="${esc(e)}">${esc(e)}</button>`).join("") : `<span class="size">Nič sa nenašlo – skús iné slovo alebo vyber skupinu.</span>`;
   const total = new Set(Object.values(STICKERS).join(" ").split(" ")).size; $("#stCount").textContent = total + " vecí";
 }
 $("#stSearch").addEventListener("input", renderStickers);
@@ -1678,8 +2128,9 @@ function floodFill(px, py) {
   const W = cv.width, H = cv.height, img = ctx.getImageData(0, 0, W, H), d = img.data;
   const i0 = (py * W + px) * 4, t = [d[i0], d[i0 + 1], d[i0 + 2], d[i0 + 3]];
   const [r, g, b] = hexRgb(color), A = Math.round(255 * alpha());
+  let src = null; if (camoActive) { const tc = document.createElement("canvas"); tc.width = W; tc.height = H; const tg = tc.getContext("2d"); tg.fillStyle = camoPattern(tg); tg.fillRect(0, 0, W, H); src = tg.getImageData(0, 0, W, H).data; }
   const same = i => Math.abs(d[i] - t[0]) + Math.abs(d[i + 1] - t[1]) + Math.abs(d[i + 2] - t[2]) + Math.abs(d[i + 3] - t[3]) < 64;
-  if (Math.abs(r - t[0]) + Math.abs(g - t[1]) + Math.abs(b - t[2]) < 4 && A === 255) return;
+  if (!src && Math.abs(r - t[0]) + Math.abs(g - t[1]) + Math.abs(b - t[2]) < 4 && A === 255) return;
   const seen = new Uint8Array(W * H), stack = [px, py];
   while (stack.length) {
     const y = stack.pop(), x0 = stack.pop(); let x = x0;
@@ -1687,7 +2138,7 @@ function floodFill(px, py) {
     x++; let up = false, dn = false;
     while (x < W && !seen[y * W + x] && same((y * W + x) * 4)) {
       const i = (y * W + x) * 4; seen[y * W + x] = 1;
-      const al = A / 255; d[i] = r * al + d[i] * (1 - al); d[i + 1] = g * al + d[i + 1] * (1 - al); d[i + 2] = b * al + d[i + 2] * (1 - al); d[i + 3] = 255;
+      const al = A / 255, R0 = src ? src[i] : r, G0 = src ? src[i + 1] : g, B0 = src ? src[i + 2] : b; d[i] = R0 * al + d[i] * (1 - al); d[i + 1] = G0 * al + d[i + 1] * (1 - al); d[i + 2] = B0 * al + d[i + 2] * (1 - al); d[i + 3] = 255;
       if (y > 0) { const j = ((y - 1) * W + x) * 4; if (!seen[(y - 1) * W + x] && same(j)) { if (!up) { stack.push(x, y - 1); up = true; } } else up = false; }
       if (y < H - 1) { const j = ((y + 1) * W + x) * 4; if (!seen[(y + 1) * W + x] && same(j)) { if (!dn) { stack.push(x, y + 1); dn = true; } } else dn = false; }
       x++;
@@ -1705,6 +2156,7 @@ cv.addEventListener("pointerdown", e => {
   } else if (osel >= 0) selectObj(-1);
   if (tool === "picker") { const d = ctx.getImageData(Math.floor(p.x), Math.floor(p.y), 1, 1).data; setColor("#" + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, "0")).join("")); setTool("pen"); return; }
   if (tool === "fill") { floodFill(p.x, p.y); drawing = true; end(); return; }
+  stAcc = 0; dashOff = 0; zzLast = null; ribW = 0; skPts = [p]; mst = [0, 0, 1, null, 0];
   cv.setPointerCapture(e.pointerId); drawing = true; last = p;
   if (tool === "sticker" && !sticker) { $("#stickers").classList.remove("hidden"); renderStickers(); drawing = false; return; }
   if (tool === "text" && !$("#stampText").value.trim()) { $("#textBox").classList.remove("hidden"); $("#stampText").focus(); drawing = false; return; }
@@ -1917,7 +2369,6 @@ const FLAGS = (() => {
     ["Grécko", "gr", 1.5, (g, W, H) => { for (let i = 0; i < 9; i++) R(g, i % 2 ? "#fff" : "#0D5EAF", 0, H * i / 9, W, H / 9 + 1); R(g, "#0D5EAF", 0, 0, H * 5 / 9, H * 5 / 9); R(g, "#fff", H * 2 / 9, 0, H / 9, H * 5 / 9); R(g, "#fff", 0, H * 2 / 9, H * 5 / 9, H / 9); }],
     ["Turecko", "tr", 1.5, (g, W, H) => { R(g, "#E30A17", 0, 0, W, H); C(g, "#fff", W * .33, H / 2, H * .25); C(g, "#E30A17", W * .365, H / 2, H * .2); st(g, W * .5, H / 2, H * .125, "#fff", 5, .382, Math.PI); }],
     ["Rusko", "ru", 1.5, hs("#fff", "#0039A6", "#D52B1E")],
-    ["Európska únia", "eu", 1.5, (g, W, H) => { R(g, "#003399", 0, 0, W, H); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; st(g, W / 2 + Math.cos(a) * H / 3, H / 2 + Math.sin(a) * H / 3, H / 18, "#FFCC00"); } }],
     ["USA", "us", 1.9, (g, W, H) => { for (let i = 0; i < 13; i++) R(g, i % 2 ? "#fff" : "#B22234", 0, H * i / 13, W, H / 13 + 1); const cw = W * .4, ch = H * 7 / 13; R(g, "#3C3B6E", 0, 0, cw, ch); for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) st(g, cw / 12 * (r % 2 ? 2 + c * 2 : 1 + c * 2), ch / 10 * (r + 1), H * .025, "#fff"); }],
     ["Kanada", "ca", 2, (g, W, H) => { R(g, "#D80621", 0, 0, W, H); R(g, "#fff", W / 4, 0, W / 2, H); maple(g, W / 2, H * .52, H * .38, "#D80621"); }],
     ["Mexiko", "mx", 7 / 4, (g, W, H) => { vs("#006847", "#fff", "#CE1126")(g, W, H); C(g, "#8B5A2B", W / 2, H / 2, H * .13); C(g, "#3a7d2c", W / 2, H * .6, H * .07); }],
@@ -1951,11 +2402,30 @@ const FLAGS = (() => {
     ["Indonézia", "id", 1.5, hs("#FF0000", "#fff")],
     ["Jamajka", "jm", 2, (g, W, H) => { R(g, "#009B3A", 0, 0, W, H); P(g, "#000", [[0, 0], [W / 2, H / 2], [0, H]]); P(g, "#000", [[W, 0], [W / 2, H / 2], [W, H]]); g.strokeStyle = "#FED100"; g.lineWidth = H * .13; g.beginPath(); g.moveTo(0, 0); g.lineTo(W, H); g.moveTo(W, 0); g.lineTo(0, H); g.stroke(); }],
     ["Kuba", "cu", 2, (g, W, H) => { for (let i = 0; i < 5; i++) R(g, i % 2 ? "#fff" : "#002A8F", 0, H * i / 5, W, H / 5 + 1); P(g, "#CB1515", [[0, 0], [H * .866, H / 2], [0, H]]); st(g, H * .29, H / 2, H * .13, "#fff"); }],
+    ["NATO", "o-nato", 4 / 3, (g, W, H) => { R(g, "#004990", 0, 0, W, H); const cx = W / 2, cy = H / 2, rr = H * .2, L = H * .44, lw = H * .012;
+      g.strokeStyle = "#fff"; g.lineWidth = lw * 1.6; g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = lw * 1.6; [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([dx, dy]) => { g.beginPath(); g.moveTo(cx + dx * L * .62, cy + dy * L * .62); g.lineTo(cx + dx * L * (dx ? 1.35 : 1.02), cy + dy * L * 1.02); g.stroke(); });
+      [0, 1, 2, 3].forEach(i => { const a = -Math.PI / 2 + i * Math.PI / 2, tip = [cx + Math.cos(a) * L * .55, cy + Math.sin(a) * L * .55], l1 = [cx + Math.cos(a - Math.PI / 4) * rr * .32, cy + Math.sin(a - Math.PI / 4) * rr * .32], l2 = [cx + Math.cos(a + Math.PI / 4) * rr * .32, cy + Math.sin(a + Math.PI / 4) * rr * .32];
+        P(g, "#fff", [[cx, cy], l1, tip]); P(g, "#004990", [[cx, cy], tip, l2]); g.strokeStyle = "#fff"; g.lineWidth = lw * .6; g.beginPath(); g.moveTo(cx, cy); g.lineTo(tip[0], tip[1]); g.lineTo(l2[0], l2[1]); g.closePath(); g.stroke(); }); }, true],
+    ["OSN (Spojené národy)", "o-un", 1.5, (g, W, H) => { R(g, "#009EDB", 0, 0, W, H); const cx = W / 2, cy = H * .48, rr = H * .25; g.strokeStyle = "#fff"; g.fillStyle = "#fff"; g.lineWidth = H * .009;
+      for (let i = 1; i <= 4; i++) { g.beginPath(); g.arc(cx, cy, rr * i / 4, 0, Math.PI * 2); g.stroke(); } for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); g.stroke(); }
+      g.save(); g.beginPath(); g.arc(cx, cy, rr, 0, Math.PI * 2); g.clip(); [[-.3, -.4, .35, .25], [.25, -.35, .3, .3], [-.05, .15, .22, .3], [.45, .2, .2, .22], [-.45, .25, .15, .2]].forEach(([x, y, a, b]) => { g.beginPath(); g.ellipse(cx + x * rr, cy + y * rr, a * rr, b * rr, .4, 0, Math.PI * 2); g.fill(); }); g.restore();
+      [-1, 1].forEach(sd => { for (let i = 0; i < 9; i++) { const a = Math.PI / 2 + sd * (.35 + i * .27), x = cx + Math.cos(a) * rr * 1.25, y = cy + Math.sin(a) * rr * 1.25; g.beginPath(); g.ellipse(x, y, rr * .14, rr * .06, a + sd * 1.2, 0, Math.PI * 2); g.fill(); } }); }, true],
+    ["Európska únia", "eu", 1.5, (g, W, H) => { R(g, "#003399", 0, 0, W, H); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; st(g, W / 2 + Math.cos(a) * H / 3, H / 2 + Math.sin(a) * H / 3, H / 18, "#FFCC00"); } }, true],
+    ["Olympijské hry", "o-oly", 1.5, (g, W, H) => { R(g, "#fff", 0, 0, W, H); const r0 = H * .12, sp = r0 * 2.25, cx = W / 2, cy = H * .45, lw = r0 * .2;
+      [["#0081C8", -sp, 0], ["#000", 0, 0], ["#EE334E", sp, 0], ["#FCB131", -sp / 2, r0], ["#00A651", sp / 2, r0]].forEach(([c, dx, dy]) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.arc(cx + dx, cy + dy, r0, 0, Math.PI * 2); g.stroke(); }); }, true],
+    ["Paralympijské hry", "o-para", 1.5, (g, W, H) => { R(g, "#fff", 0, 0, W, H); [["#EE2E24", -.22, -.06, -.5], ["#0081C8", 0, -.12, 0], ["#00A651", .22, -.06, .5]].forEach(([c, dx, dy, rot]) => { g.save(); g.translate(W / 2 + dx * W, H / 2 + dy * H); g.rotate(rot); g.fillStyle = c; g.beginPath(); g.moveTo(-H * .17, H * .1); g.bezierCurveTo(-H * .1, -H * .2, H * .15, -H * .22, H * .18, -H * .02); g.bezierCurveTo(H * .08, -H * .12, -H * .06, -H * .06, -H * .17, H * .1); g.fill(); g.restore(); }); }, true],
+    ["Červený kríž", "o-rc", 1.5, (g, W, H) => { R(g, "#fff", 0, 0, W, H); const u = H * .18; R(g, "#ED1B2E", W / 2 - u / 2, H / 2 - u * 1.5, u, u * 3); R(g, "#ED1B2E", W / 2 - u * 1.5, H / 2 - u / 2, u * 3, u); }, true],
+    ["Červený polmesiac", "o-rcr", 1.5, (g, W, H) => { R(g, "#fff", 0, 0, W, H); C(g, "#ED1B2E", W / 2, H / 2, H * .3); C(g, "#fff", W / 2 + H * .11, H / 2, H * .25); }, true],
+    ["ASEAN", "o-asean", 1.5, (g, W, H) => { R(g, "#0039A6", 0, 0, W, H); C(g, "#fff", W / 2, H / 2, H * .3); C(g, "#CE1126", W / 2, H / 2, H * .27); g.fillStyle = "#FCD116"; for (let i = 0; i < 10; i++) { const x = W / 2 + (i - 4.5) * H * .033; g.beginPath(); g.ellipse(x, H * .48, H * .014, H * .16, (i - 4.5) * .05, 0, Math.PI * 2); g.fill(); } R(g, "#FCD116", W / 2 - H * .17, H * .6, H * .34, H * .025); }, true],
+    ["Vlajka Zeme", "o-earth", 1.5, (g, W, H) => { R(g, "#0a3a7a", 0, 0, W, H); const r0 = H * .13; g.strokeStyle = "#fff"; g.lineWidth = H * .018; [[0, 0], ...Array.from({ length: 6 }, (_, i) => [Math.cos(i * Math.PI / 3) * r0, Math.sin(i * Math.PI / 3) * r0])].forEach(([dx, dy]) => { g.beginPath(); g.arc(W / 2 + dx, H / 2 + dy, r0, 0, Math.PI * 2); g.stroke(); }); }, true],
+    ["Mierová (PACE)", "o-pace", 1.5, (g, W, H) => { hs("#7f3fbf", "#3a53c5", "#2fa0e0", "#2fa84f", "#f5d300", "#f08a1c", "#e3262b")(g, W, H); g.fillStyle = "#fff"; g.font = `bold ${H * .2}px Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("PACE", W / 2, H / 2); }, true],
+    ["Biela (prímerie)", "o-white", 1.5, (g, W, H) => { R(g, "#fff", 0, 0, W, H); }, true],
     ["Pirátska", "x1", 1.5, (g, W, H) => { R(g, "#111", 0, 0, W, H); C(g, "#fff", W / 2, H * .42, H * .17); R(g, "#fff", W / 2 - H * .09, H * .5, H * .18, H * .1); C(g, "#111", W / 2 - H * .065, H * .42, H * .045); C(g, "#111", W / 2 + H * .065, H * .42, H * .045); g.strokeStyle = "#fff"; g.lineWidth = H * .05; g.lineCap = "round"; g.beginPath(); g.moveTo(W / 2 - H * .3, H * .65); g.lineTo(W / 2 + H * .3, H * .85); g.moveTo(W / 2 + H * .3, H * .65); g.lineTo(W / 2 - H * .3, H * .85); g.stroke(); }],
     ["Dúhová", "x2", 1.5, hs("#E40303", "#FF8C00", "#FFED00", "#008026", "#004DFF", "#750787")],
     ["Cieľová", "x3", 1.5, (g, W, H) => { const n = 6, s = H / n; for (let i = 0; i * s < W; i++) for (let j = 0; j < n; j++) R(g, (i + j) % 2 ? "#fff" : "#111", i * s, j * s, s + 1, s + 1); }],
   ];
-  return L.map(([name, code, ratio, fn]) => ({ name, code, ratio, fn }));
+  return L.map(([name, code, ratio, fn, org]) => ({ name, code, ratio, fn, org: !!org }));
 })();
 function flagCanvas(f, w) { const c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(w / f.ratio); const g = c.getContext("2d"); f.fn(g, c.width, c.height); return c; }
 
@@ -1968,13 +2438,13 @@ const FLAG_LIST = (() => {
   const list = FLAG_CODES.map(c => ({ code: c, name: (c === "xk" ? "Kosovo" : (dn && dn.of(c.toUpperCase())) || (own[c] && own[c].name) || c.toUpperCase()), url: FLAG_CDN + c + ".svg", url2: FLAG_CDN + c.toUpperCase() + ".svg", own: own[c] }));
   list.sort((a, b) => a.name.localeCompare(b.name, "sk"));
   const top = ["sk", "cz"].map(c => list.find(x => x.code === c)).filter(Boolean);
-  const extra = FLAGS.filter(f => !FLAG_CODES.includes(f.code)).map(f => ({ code: f.code, name: f.name, own: f }));
-  return [...top, ...list.filter(x => !top.includes(x)), ...extra];
+  const extra = FLAGS.filter(f => !FLAG_CODES.includes(f.code)).map(f => ({ code: f.code, name: f.name, own: f, org: f.org }));
+  return [...top, ...extra.filter(x => x.org), ...list.filter(x => !top.includes(x)), ...extra.filter(x => !x.org)];
 })();
 const deacc = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 function renderFlags() {
   const q = deacc(($("#flSearch").value || "").trim());
-  const list = FLAG_LIST.filter(f => !q || deacc(f.name).includes(q) || f.code === q);
+  const list = FLAG_LIST.filter(f => !q || deacc(f.name).includes(q) || f.code === q || (f.org && /^(spol|organ|aliancia|unia)/.test(q)));
   $("#flCount").textContent = list.length + " vlajok";
   $("#fgrid").innerHTML = list.map(f => { const fb = f.own ? (f.own.thumb || (f.own.thumb = flagCanvas(f.own, 120).toDataURL())) : ""; const src = f.url || fb;
     return `<button data-fl="${f.code}" title="${esc(f.name)}"><img src="${src}" alt="" loading="lazy"${f.url2 ? ` data-u2="${f.url2}"` : ""}${f.url && fb ? ` data-fb="${fb}"` : ""}>${esc(f.name)}</button>`; }).join("") || `<p class="hint">Nič som nenašla.</p>`;
@@ -2619,7 +3089,7 @@ function renderEmo() {
   const cats = (stRecent.length ? ["Naposledy"] : []).concat(["Tváre"], Object.keys(STICKERS).filter(c => c !== "Tváre"));
   $("#emoCats").innerHTML = cats.map(c => `<button class="scat${c === emoCat && !$("#emoSearch").value ? " on" : ""}" data-c="${c}">${c === "Naposledy" ? "🕘 Naposledy" : c}</button>`).join("");
   const list = emoList();
-  $("#emoGrid").innerHTML = list.length ? list.map(e => `<button class="emo" data-e="${e}" aria-label="${e}">${e}</button>`).join("") : `<span class="size">Nič sa nenašlo.</span>`;
+  $("#emoGrid").innerHTML = list.length ? list.map(e => `<button class="emo${/[\x20-\x7e]/.test(e) || e.length > 4 && !/\p{Extended_Pictographic}/u.test(e) ? " kao" : ""}" data-e="${esc(e)}" aria-label="${esc(e)}">${esc(e)}</button>`).join("") : `<span class="size">Nič sa nenašlo.</span>`;
   $("#emoCount").textContent = new Set(Object.values(STICKERS).join(" ").split(" ")).size + " smajlíkov a obrázkov";
 }
 $("#emoBtn").addEventListener("mousedown", e => { e.preventDefault(); saveDocRange(); });
